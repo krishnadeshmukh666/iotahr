@@ -1,0 +1,73 @@
+import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import { Bell, LogOut, User as UserIcon } from "lucide-react";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { AppSidebar } from "@/components/hr/AppSidebar";
+import { Avatar, UserContext } from "@/components/hr/ui";
+import { currentUserId, getEmployee, logout, useNotices } from "@/lib/store";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/_authenticated")({
+  ssr: false,
+  beforeLoad: () => {
+    const user = getEmployee(currentUserId());
+    if (!user) throw redirect({ to: "/" });
+    return { user };
+  },
+  component: Layout,
+});
+
+function Layout() {
+  const { user } = Route.useRouteContext();
+  const navigate = useNavigate();
+  const [notices] = useNotices();
+  const unread = notices.filter((n) => !n.read).length;
+  return (
+    <UserContext.Provider value={user}>
+      <SidebarProvider>
+        <div className="flex min-h-screen w-full">
+          <AppSidebar />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-card/85 px-4 backdrop-blur">
+              <SidebarTrigger />
+              <div className="hidden text-sm text-muted-foreground md:block">
+                {user.department} · {user.location}
+              </div>
+              <div className="ml-auto flex items-center gap-2">
+                <Link to="/notifications" className="relative rounded-full p-2 text-muted-foreground transition hover:bg-muted hover:text-foreground" aria-label="Notifications">
+                  <Bell className="h-5 w-5" />
+                  {unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">{unread}</span>}
+                </Link>
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-2 rounded-full p-1 pr-3 transition hover:bg-muted">
+                    <Avatar emp={user} size="sm" />
+                    <div className="hidden text-left leading-tight sm:block">
+                      <p className="text-sm font-semibold">{user.name}</p>
+                      <p className="text-xs text-muted-foreground">{user.role}</p>
+                    </div>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>
+                      <p className="font-semibold">{user.name}</p>
+                      <p className="text-xs font-normal text-muted-foreground">{user.id} · {user.designation}</p>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => navigate({ to: "/org-tree" })}><UserIcon className="mr-2 h-4 w-4" />My place in org</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => { logout(); toast.success("Signed out"); navigate({ to: "/", replace: true }); }}>
+                      <LogOut className="mr-2 h-4 w-4" />Sign out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            </header>
+            <main className="mx-auto w-full max-w-[1400px] flex-1 p-4 sm:p-6 lg:p-8">
+              <Outlet />
+            </main>
+          </div>
+        </div>
+      </SidebarProvider>
+    </UserContext.Provider>
+  );
+}
