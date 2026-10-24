@@ -11,7 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthenticatedApplyLeaveRouteImport } from './routes/_authenticated/apply-leave'
+import { Route as AuthenticatedAttendanceRouteImport } from './routes/_authenticated/attendance'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedHolidaysRouteImport } from './routes/_authenticated/holidays'
+import { Route as AuthenticatedLeaveCalendarRouteImport } from './routes/_authenticated/leave-calendar'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
+import { Route as AuthenticatedRegularizationRouteImport } from './routes/_authenticated/regularization'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,32 +28,109 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedApplyLeaveRoute = AuthenticatedApplyLeaveRouteImport.update({
+  id: '/apply-leave',
+  path: '/apply-leave',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAttendanceRoute = AuthenticatedAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHolidaysRoute = AuthenticatedHolidaysRouteImport.update({
+  id: '/holidays',
+  path: '/holidays',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLeaveCalendarRoute =
+  AuthenticatedLeaveCalendarRouteImport.update({
+    id: '/leave-calendar',
+    path: '/leave-calendar',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedNotificationsRoute =
+  AuthenticatedNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRegularizationRoute =
+  AuthenticatedRegularizationRouteImport.update({
+    id: '/regularization',
+    path: '/regularization',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/apply-leave': typeof AuthenticatedApplyLeaveRoute
+  '/attendance': typeof AuthenticatedAttendanceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/holidays': typeof AuthenticatedHolidaysRoute
+  '/leave-calendar': typeof AuthenticatedLeaveCalendarRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/regularization': typeof AuthenticatedRegularizationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/apply-leave': typeof AuthenticatedApplyLeaveRoute
+  '/attendance': typeof AuthenticatedAttendanceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/holidays': typeof AuthenticatedHolidaysRoute
+  '/leave-calendar': typeof AuthenticatedLeaveCalendarRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/regularization': typeof AuthenticatedRegularizationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_authenticated/apply-leave': typeof AuthenticatedApplyLeaveRoute
+  '/_authenticated/attendance': typeof AuthenticatedAttendanceRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/holidays': typeof AuthenticatedHolidaysRoute
+  '/_authenticated/leave-calendar': typeof AuthenticatedLeaveCalendarRoute
+  '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
+  '/_authenticated/regularization': typeof AuthenticatedRegularizationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/apply-leave'
+    | '/attendance'
+    | '/dashboard'
+    | '/holidays'
+    | '/leave-calendar'
+    | '/notifications'
+    | '/regularization'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard'
-  id: '__root__' | '/' | '/_authenticated' | '/_authenticated/dashboard'
+  to:
+    | '/'
+    | '/apply-leave'
+    | '/attendance'
+    | '/dashboard'
+    | '/holidays'
+    | '/leave-calendar'
+    | '/notifications'
+    | '/regularization'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_authenticated/apply-leave'
+    | '/_authenticated/attendance'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/holidays'
+    | '/_authenticated/leave-calendar'
+    | '/_authenticated/notifications'
+    | '/_authenticated/regularization'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -71,6 +154,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/apply-leave': {
+      id: '/_authenticated/apply-leave'
+      path: '/apply-leave'
+      fullPath: '/apply-leave'
+      preLoaderRoute: typeof AuthenticatedApplyLeaveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/attendance': {
+      id: '/_authenticated/attendance'
+      path: '/attendance'
+      fullPath: '/attendance'
+      preLoaderRoute: typeof AuthenticatedAttendanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -78,15 +175,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/holidays': {
+      id: '/_authenticated/holidays'
+      path: '/holidays'
+      fullPath: '/holidays'
+      preLoaderRoute: typeof AuthenticatedHolidaysRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/leave-calendar': {
+      id: '/_authenticated/leave-calendar'
+      path: '/leave-calendar'
+      fullPath: '/leave-calendar'
+      preLoaderRoute: typeof AuthenticatedLeaveCalendarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/regularization': {
+      id: '/_authenticated/regularization'
+      path: '/regularization'
+      fullPath: '/regularization'
+      preLoaderRoute: typeof AuthenticatedRegularizationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedApplyLeaveRoute: typeof AuthenticatedApplyLeaveRoute
+  AuthenticatedAttendanceRoute: typeof AuthenticatedAttendanceRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedHolidaysRoute: typeof AuthenticatedHolidaysRoute
+  AuthenticatedLeaveCalendarRoute: typeof AuthenticatedLeaveCalendarRoute
+  AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
+  AuthenticatedRegularizationRoute: typeof AuthenticatedRegularizationRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedApplyLeaveRoute: AuthenticatedApplyLeaveRoute,
+  AuthenticatedAttendanceRoute: AuthenticatedAttendanceRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedHolidaysRoute: AuthenticatedHolidaysRoute,
+  AuthenticatedLeaveCalendarRoute: AuthenticatedLeaveCalendarRoute,
+  AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
+  AuthenticatedRegularizationRoute: AuthenticatedRegularizationRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
