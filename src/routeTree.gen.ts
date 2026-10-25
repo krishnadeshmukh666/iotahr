@@ -12,12 +12,24 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedApplyLeaveRouteImport } from './routes/_authenticated/apply-leave'
+import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
+import { Route as AuthenticatedAssetsRouteImport } from './routes/_authenticated/assets'
 import { Route as AuthenticatedAttendanceRouteImport } from './routes/_authenticated/attendance'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedEmployeesRouteImport } from './routes/_authenticated/employees'
 import { Route as AuthenticatedHolidaysRouteImport } from './routes/_authenticated/holidays'
+import { Route as AuthenticatedJobsRouteImport } from './routes/_authenticated/jobs'
 import { Route as AuthenticatedLeaveCalendarRouteImport } from './routes/_authenticated/leave-calendar'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
+import { Route as AuthenticatedOrgTreeRouteImport } from './routes/_authenticated/org-tree'
+import { Route as AuthenticatedPayslipsRouteImport } from './routes/_authenticated/payslips'
+import { Route as AuthenticatedPoliciesRouteImport } from './routes/_authenticated/policies'
+import { Route as AuthenticatedRankingRouteImport } from './routes/_authenticated/ranking'
 import { Route as AuthenticatedRegularizationRouteImport } from './routes/_authenticated/regularization'
+import { Route as AuthenticatedReimbursementRouteImport } from './routes/_authenticated/reimbursement'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedSeparationRouteImport } from './routes/_authenticated/separation'
+import { Route as AuthenticatedTicketsRouteImport } from './routes/_authenticated/tickets'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,6 +45,16 @@ const AuthenticatedApplyLeaveRoute = AuthenticatedApplyLeaveRouteImport.update({
   path: '/apply-leave',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedApprovalsRoute = AuthenticatedApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAssetsRoute = AuthenticatedAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAttendanceRoute = AuthenticatedAttendanceRouteImport.update({
   id: '/attendance',
   path: '/attendance',
@@ -43,9 +65,19 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedEmployeesRoute = AuthenticatedEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHolidaysRoute = AuthenticatedHolidaysRouteImport.update({
   id: '/holidays',
   path: '/holidays',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedJobsRoute = AuthenticatedJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedLeaveCalendarRoute =
@@ -60,77 +92,190 @@ const AuthenticatedNotificationsRoute =
     path: '/notifications',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedOrgTreeRoute = AuthenticatedOrgTreeRouteImport.update({
+  id: '/org-tree',
+  path: '/org-tree',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPayslipsRoute = AuthenticatedPayslipsRouteImport.update({
+  id: '/payslips',
+  path: '/payslips',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPoliciesRoute = AuthenticatedPoliciesRouteImport.update({
+  id: '/policies',
+  path: '/policies',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRankingRoute = AuthenticatedRankingRouteImport.update({
+  id: '/ranking',
+  path: '/ranking',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRegularizationRoute =
   AuthenticatedRegularizationRouteImport.update({
     id: '/regularization',
     path: '/regularization',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedReimbursementRoute =
+  AuthenticatedReimbursementRouteImport.update({
+    id: '/reimbursement',
+    path: '/reimbursement',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSeparationRoute = AuthenticatedSeparationRouteImport.update({
+  id: '/separation',
+  path: '/separation',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTicketsRoute = AuthenticatedTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/apply-leave': typeof AuthenticatedApplyLeaveRoute
+  '/approvals': typeof AuthenticatedApprovalsRoute
+  '/assets': typeof AuthenticatedAssetsRoute
   '/attendance': typeof AuthenticatedAttendanceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/employees': typeof AuthenticatedEmployeesRoute
   '/holidays': typeof AuthenticatedHolidaysRoute
+  '/jobs': typeof AuthenticatedJobsRoute
   '/leave-calendar': typeof AuthenticatedLeaveCalendarRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
+  '/org-tree': typeof AuthenticatedOrgTreeRoute
+  '/payslips': typeof AuthenticatedPayslipsRoute
+  '/policies': typeof AuthenticatedPoliciesRoute
+  '/ranking': typeof AuthenticatedRankingRoute
   '/regularization': typeof AuthenticatedRegularizationRoute
+  '/reimbursement': typeof AuthenticatedReimbursementRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/separation': typeof AuthenticatedSeparationRoute
+  '/tickets': typeof AuthenticatedTicketsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/apply-leave': typeof AuthenticatedApplyLeaveRoute
+  '/approvals': typeof AuthenticatedApprovalsRoute
+  '/assets': typeof AuthenticatedAssetsRoute
   '/attendance': typeof AuthenticatedAttendanceRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/employees': typeof AuthenticatedEmployeesRoute
   '/holidays': typeof AuthenticatedHolidaysRoute
+  '/jobs': typeof AuthenticatedJobsRoute
   '/leave-calendar': typeof AuthenticatedLeaveCalendarRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
+  '/org-tree': typeof AuthenticatedOrgTreeRoute
+  '/payslips': typeof AuthenticatedPayslipsRoute
+  '/policies': typeof AuthenticatedPoliciesRoute
+  '/ranking': typeof AuthenticatedRankingRoute
   '/regularization': typeof AuthenticatedRegularizationRoute
+  '/reimbursement': typeof AuthenticatedReimbursementRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/separation': typeof AuthenticatedSeparationRoute
+  '/tickets': typeof AuthenticatedTicketsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/apply-leave': typeof AuthenticatedApplyLeaveRoute
+  '/_authenticated/approvals': typeof AuthenticatedApprovalsRoute
+  '/_authenticated/assets': typeof AuthenticatedAssetsRoute
   '/_authenticated/attendance': typeof AuthenticatedAttendanceRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/employees': typeof AuthenticatedEmployeesRoute
   '/_authenticated/holidays': typeof AuthenticatedHolidaysRoute
+  '/_authenticated/jobs': typeof AuthenticatedJobsRoute
   '/_authenticated/leave-calendar': typeof AuthenticatedLeaveCalendarRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
+  '/_authenticated/org-tree': typeof AuthenticatedOrgTreeRoute
+  '/_authenticated/payslips': typeof AuthenticatedPayslipsRoute
+  '/_authenticated/policies': typeof AuthenticatedPoliciesRoute
+  '/_authenticated/ranking': typeof AuthenticatedRankingRoute
   '/_authenticated/regularization': typeof AuthenticatedRegularizationRoute
+  '/_authenticated/reimbursement': typeof AuthenticatedReimbursementRoute
+  '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/_authenticated/separation': typeof AuthenticatedSeparationRoute
+  '/_authenticated/tickets': typeof AuthenticatedTicketsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/apply-leave'
+    | '/approvals'
+    | '/assets'
     | '/attendance'
     | '/dashboard'
+    | '/employees'
     | '/holidays'
+    | '/jobs'
     | '/leave-calendar'
     | '/notifications'
+    | '/org-tree'
+    | '/payslips'
+    | '/policies'
+    | '/ranking'
     | '/regularization'
+    | '/reimbursement'
+    | '/reports'
+    | '/separation'
+    | '/tickets'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/apply-leave'
+    | '/approvals'
+    | '/assets'
     | '/attendance'
     | '/dashboard'
+    | '/employees'
     | '/holidays'
+    | '/jobs'
     | '/leave-calendar'
     | '/notifications'
+    | '/org-tree'
+    | '/payslips'
+    | '/policies'
+    | '/ranking'
     | '/regularization'
+    | '/reimbursement'
+    | '/reports'
+    | '/separation'
+    | '/tickets'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/_authenticated/apply-leave'
+    | '/_authenticated/approvals'
+    | '/_authenticated/assets'
     | '/_authenticated/attendance'
     | '/_authenticated/dashboard'
+    | '/_authenticated/employees'
     | '/_authenticated/holidays'
+    | '/_authenticated/jobs'
     | '/_authenticated/leave-calendar'
     | '/_authenticated/notifications'
+    | '/_authenticated/org-tree'
+    | '/_authenticated/payslips'
+    | '/_authenticated/policies'
+    | '/_authenticated/ranking'
     | '/_authenticated/regularization'
+    | '/_authenticated/reimbursement'
+    | '/_authenticated/reports'
+    | '/_authenticated/separation'
+    | '/_authenticated/tickets'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -161,6 +306,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedApplyLeaveRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/approvals': {
+      id: '/_authenticated/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof AuthenticatedApprovalsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/assets': {
+      id: '/_authenticated/assets'
+      path: '/assets'
+      fullPath: '/assets'
+      preLoaderRoute: typeof AuthenticatedAssetsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/attendance': {
       id: '/_authenticated/attendance'
       path: '/attendance'
@@ -175,11 +334,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/employees': {
+      id: '/_authenticated/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof AuthenticatedEmployeesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/holidays': {
       id: '/_authenticated/holidays'
       path: '/holidays'
       fullPath: '/holidays'
       preLoaderRoute: typeof AuthenticatedHolidaysRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/jobs': {
+      id: '/_authenticated/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof AuthenticatedJobsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/leave-calendar': {
@@ -196,6 +369,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/org-tree': {
+      id: '/_authenticated/org-tree'
+      path: '/org-tree'
+      fullPath: '/org-tree'
+      preLoaderRoute: typeof AuthenticatedOrgTreeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payslips': {
+      id: '/_authenticated/payslips'
+      path: '/payslips'
+      fullPath: '/payslips'
+      preLoaderRoute: typeof AuthenticatedPayslipsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/policies': {
+      id: '/_authenticated/policies'
+      path: '/policies'
+      fullPath: '/policies'
+      preLoaderRoute: typeof AuthenticatedPoliciesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ranking': {
+      id: '/_authenticated/ranking'
+      path: '/ranking'
+      fullPath: '/ranking'
+      preLoaderRoute: typeof AuthenticatedRankingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/regularization': {
       id: '/_authenticated/regularization'
       path: '/regularization'
@@ -203,27 +404,79 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRegularizationRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reimbursement': {
+      id: '/_authenticated/reimbursement'
+      path: '/reimbursement'
+      fullPath: '/reimbursement'
+      preLoaderRoute: typeof AuthenticatedReimbursementRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/separation': {
+      id: '/_authenticated/separation'
+      path: '/separation'
+      fullPath: '/separation'
+      preLoaderRoute: typeof AuthenticatedSeparationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tickets': {
+      id: '/_authenticated/tickets'
+      path: '/tickets'
+      fullPath: '/tickets'
+      preLoaderRoute: typeof AuthenticatedTicketsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedApplyLeaveRoute: typeof AuthenticatedApplyLeaveRoute
+  AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRoute
+  AuthenticatedAssetsRoute: typeof AuthenticatedAssetsRoute
   AuthenticatedAttendanceRoute: typeof AuthenticatedAttendanceRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedEmployeesRoute: typeof AuthenticatedEmployeesRoute
   AuthenticatedHolidaysRoute: typeof AuthenticatedHolidaysRoute
+  AuthenticatedJobsRoute: typeof AuthenticatedJobsRoute
   AuthenticatedLeaveCalendarRoute: typeof AuthenticatedLeaveCalendarRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
+  AuthenticatedOrgTreeRoute: typeof AuthenticatedOrgTreeRoute
+  AuthenticatedPayslipsRoute: typeof AuthenticatedPayslipsRoute
+  AuthenticatedPoliciesRoute: typeof AuthenticatedPoliciesRoute
+  AuthenticatedRankingRoute: typeof AuthenticatedRankingRoute
   AuthenticatedRegularizationRoute: typeof AuthenticatedRegularizationRoute
+  AuthenticatedReimbursementRoute: typeof AuthenticatedReimbursementRoute
+  AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedSeparationRoute: typeof AuthenticatedSeparationRoute
+  AuthenticatedTicketsRoute: typeof AuthenticatedTicketsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedApplyLeaveRoute: AuthenticatedApplyLeaveRoute,
+  AuthenticatedApprovalsRoute: AuthenticatedApprovalsRoute,
+  AuthenticatedAssetsRoute: AuthenticatedAssetsRoute,
   AuthenticatedAttendanceRoute: AuthenticatedAttendanceRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedEmployeesRoute: AuthenticatedEmployeesRoute,
   AuthenticatedHolidaysRoute: AuthenticatedHolidaysRoute,
+  AuthenticatedJobsRoute: AuthenticatedJobsRoute,
   AuthenticatedLeaveCalendarRoute: AuthenticatedLeaveCalendarRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
+  AuthenticatedOrgTreeRoute: AuthenticatedOrgTreeRoute,
+  AuthenticatedPayslipsRoute: AuthenticatedPayslipsRoute,
+  AuthenticatedPoliciesRoute: AuthenticatedPoliciesRoute,
+  AuthenticatedRankingRoute: AuthenticatedRankingRoute,
   AuthenticatedRegularizationRoute: AuthenticatedRegularizationRoute,
+  AuthenticatedReimbursementRoute: AuthenticatedReimbursementRoute,
+  AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedSeparationRoute: AuthenticatedSeparationRoute,
+  AuthenticatedTicketsRoute: AuthenticatedTicketsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
