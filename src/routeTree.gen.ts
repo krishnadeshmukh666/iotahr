@@ -31,7 +31,11 @@ import { Route as AuthenticatedReimbursementRouteImport } from './routes/_authen
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSeparationRouteImport } from './routes/_authenticated/separation'
 import { Route as AuthenticatedTicketsRouteImport } from './routes/_authenticated/tickets'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAttendanceRouteImport } from './routes/admin/attendance'
+import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
 import { Route as AdminForgotPasswordRouteImport } from './routes/admin/forgot-password'
+import { Route as AdminLeaveRouteImport } from './routes/admin/leave'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin/reset-password'
 
@@ -148,9 +152,29 @@ const AuthenticatedTicketsRoute = AuthenticatedTicketsRouteImport.update({
   path: '/tickets',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAttendanceRoute = AdminAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminEmployeesRoute = AdminEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminForgotPasswordRoute = AdminForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminLeaveRoute = AdminLeaveRouteImport.update({
+  id: '/leave',
+  path: '/leave',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -186,13 +210,16 @@ export interface FileRoutesByFullPath {
   '/reports': typeof AuthenticatedReportsRoute
   '/separation': typeof AuthenticatedSeparationRoute
   '/tickets': typeof AuthenticatedTicketsRoute
+  '/admin/attendance': typeof AdminAttendanceRoute
+  '/admin/employees': typeof AdminEmployeesRoute
   '/admin/forgot-password': typeof AdminForgotPasswordRoute
+  '/admin/leave': typeof AdminLeaveRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteRouteWithChildren
   '/apply-leave': typeof AuthenticatedApplyLeaveRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/assets': typeof AuthenticatedAssetsRoute
@@ -212,9 +239,13 @@ export interface FileRoutesByTo {
   '/reports': typeof AuthenticatedReportsRoute
   '/separation': typeof AuthenticatedSeparationRoute
   '/tickets': typeof AuthenticatedTicketsRoute
+  '/admin/attendance': typeof AdminAttendanceRoute
+  '/admin/employees': typeof AdminEmployeesRoute
   '/admin/forgot-password': typeof AdminForgotPasswordRoute
+  '/admin/leave': typeof AdminLeaveRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -240,9 +271,13 @@ export interface FileRoutesById {
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/separation': typeof AuthenticatedSeparationRoute
   '/_authenticated/tickets': typeof AuthenticatedTicketsRoute
+  '/admin/attendance': typeof AdminAttendanceRoute
+  '/admin/employees': typeof AdminEmployeesRoute
   '/admin/forgot-password': typeof AdminForgotPasswordRoute
+  '/admin/leave': typeof AdminLeaveRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -268,13 +303,16 @@ export interface FileRouteTypes {
     | '/reports'
     | '/separation'
     | '/tickets'
+    | '/admin/attendance'
+    | '/admin/employees'
     | '/admin/forgot-password'
+    | '/admin/leave'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/apply-leave'
     | '/approvals'
     | '/assets'
@@ -294,9 +332,13 @@ export interface FileRouteTypes {
     | '/reports'
     | '/separation'
     | '/tickets'
+    | '/admin/attendance'
+    | '/admin/employees'
     | '/admin/forgot-password'
+    | '/admin/leave'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/admin'
   id:
     | '__root__'
     | '/'
@@ -321,9 +363,13 @@ export interface FileRouteTypes {
     | '/_authenticated/reports'
     | '/_authenticated/separation'
     | '/_authenticated/tickets'
+    | '/admin/attendance'
+    | '/admin/employees'
     | '/admin/forgot-password'
+    | '/admin/leave'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -488,11 +534,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTicketsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/attendance': {
+      id: '/admin/attendance'
+      path: '/attendance'
+      fullPath: '/admin/attendance'
+      preLoaderRoute: typeof AdminAttendanceRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/employees': {
+      id: '/admin/employees'
+      path: '/employees'
+      fullPath: '/admin/employees'
+      preLoaderRoute: typeof AdminEmployeesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/forgot-password': {
       id: '/admin/forgot-password'
       path: '/forgot-password'
       fullPath: '/admin/forgot-password'
       preLoaderRoute: typeof AdminForgotPasswordRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/leave': {
+      id: '/admin/leave'
+      path: '/leave'
+      fullPath: '/admin/leave'
+      preLoaderRoute: typeof AdminLeaveRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/login': {
@@ -560,15 +634,23 @@ const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface AdminRouteRouteChildren {
+  AdminAttendanceRoute: typeof AdminAttendanceRoute
+  AdminEmployeesRoute: typeof AdminEmployeesRoute
   AdminForgotPasswordRoute: typeof AdminForgotPasswordRoute
+  AdminLeaveRoute: typeof AdminLeaveRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAttendanceRoute: AdminAttendanceRoute,
+  AdminEmployeesRoute: AdminEmployeesRoute,
   AdminForgotPasswordRoute: AdminForgotPasswordRoute,
+  AdminLeaveRoute: AdminLeaveRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
