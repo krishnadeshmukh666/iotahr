@@ -8,6 +8,13 @@
       "when": 1792987348952,
       "tag": "0000_admin_dashboard_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793072905098,
+      "tag": "0001_storage_policies",
+      "breakpoints": true
     }
   ]
 }
