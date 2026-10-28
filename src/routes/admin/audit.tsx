@@ -13,12 +13,16 @@ export const Route = createFileRoute("/admin/audit")({
 
 function AuditPage() {
   const [search, setSearch] = useState("");
-  const { data: rows = [], isLoading, error } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ["admin-audit"],
-    queryFn: async () => (await supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(500)),
+    queryFn: async () => {
+      const res = await supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(500);
+      if (res.error) throw res.error;
+      return res.data ?? [];
+    },
   });
 
-  const list = (rows ?? []).filter((r: any) =>
+  const list = (data ?? []).filter((r: any) =>
     [r.action, r.entity, r.entity_id].join(" ").toLowerCase().includes(search.toLowerCase()));
 
   return (
