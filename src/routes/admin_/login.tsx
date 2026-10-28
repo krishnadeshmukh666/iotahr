@@ -9,7 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { checkLoginLockout, clearLoginFailures, recordLoginFailure } from "@/lib/admin/functions";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/login")({
+export const Route = createFileRoute("/admin_/login")({
   ssr: false,
   head: () => seo("Admin sign in", "Secure sign in to the Iota Diagnostic HRMS admin console."),
   component: AdminLogin,

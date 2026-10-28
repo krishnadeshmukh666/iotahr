@@ -9,7 +9,7 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHead
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Logo } from "@/components/hr/Logo";
 import { supabase } from "@/integrations/supabase/client";
-import { getMyAdminAccess, type AdminRole } from "@/lib/admin/functions";
+import { getMyAdminAccess, bootstrapSuperAdmin, type AdminRole } from "@/lib/admin/functions";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/admin")({
@@ -106,9 +106,25 @@ function AdminLayout() {
           <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-destructive/12 text-destructive"><ShieldX className="h-7 w-7" /></span>
           <h1 className="text-2xl font-semibold">403 · Access denied</h1>
           <p className="mt-2 text-sm text-muted-foreground">Your account ({email}) does not have an admin role. Contact your Super Admin if you believe this is a mistake.</p>
-          <button onClick={() => signOut()} className="mt-6 inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-            Sign out
-          </button>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <button onClick={() => signOut()} className="inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent">
+              Sign out
+            </button>
+            <button
+              onClick={async () => {
+                try {
+                  await bootstrapSuperAdmin();
+                  toast.success("You are now the Super Admin");
+                  window.location.reload();
+                } catch (err: any) {
+                  toast.error(err?.message ?? "Bootstrap not available");
+                }
+              }}
+              className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+              Become the first Super Admin
+            </button>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">The bootstrap button works only once — while no Super Admin exists yet.</p>
         </div>
       </div>
     );
