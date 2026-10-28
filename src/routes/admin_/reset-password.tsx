@@ -9,7 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { passwordStrength } from "@/lib/admin/password";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/reset-password")({
+export const Route = createFileRoute("/admin_/reset-password")({
   ssr: false,
   head: () => seo("Set a new password", "Set a new password for the Iota Diagnostic HRMS admin console."),
   component: ResetPassword,

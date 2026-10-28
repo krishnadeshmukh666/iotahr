@@ -7,7 +7,7 @@ import { Field } from "@/components/hr/ui";
 import { supabase } from "@/integrations/supabase/client";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/forgot-password")({
+export const Route = createFileRoute("/admin_/forgot-password")({
   ssr: false,
   head: () => seo("Reset admin password", "Request a password reset link for the Iota Diagnostic HRMS admin console."),
   component: ForgotPassword,
