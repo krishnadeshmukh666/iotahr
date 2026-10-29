@@ -1,5 +1,12 @@
 # Admin Dashboard build roadmap
 
+## Biometric attendance
+- [ ] Add unique employee device IDs and protected raw punch storage
+- [ ] Add secure IST ingestion and repeat-safe daily calculation
+- [ ] Add HR mapping, unmatched IDs, sync status and conflict flags
+- [ ] Show real own attendance and remove manual dashboard punches
+- [ ] Test rules and flows; configure shared secret and office device sender
+
 - [x] Enable Lovable Cloud
 - [x] Auth config: email auth on, public sign-up off, HIBP password check on, current password required for changes
 - [x] DB schema migration: roles, profiles, employees, attendance, leave, payroll, HR requests, announcements, settings, audit log, login lockout + RLS + grants + has_role
