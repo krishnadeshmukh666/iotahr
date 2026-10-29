@@ -18,6 +18,13 @@ const avatarColors = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
 export const avatarTone = (id: string) => avatarColors[parseInt(id.replace(/\D/g, "")) % avatarColors.length];
 export const initials = (n: string) => n.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
 
+// Shift rules: 9 working hours, flexible any time within the 08:00 AM – 08:00 PM window.
+// Checking in after 11:00 AM leaves fewer than 9 hours before 8 PM, so it is marked Late.
+export const SHIFT_HOURS = 9;
+export const SHIFT_WINDOW_START = "08:00 AM";
+export const SHIFT_WINDOW_END = "08:00 PM";
+export const LATE_AFTER = "11:00"; // 24h, compared against HH:MM check-in strings
+
 export const employees: Employee[] = [
   { id: "IOTA001", name: "Dr. Rajesh Menon", email: "admin@iotadiagnostic.in", role: "Admin", designation: "Chief Executive Officer", department: "Administration", managerId: null, phone: "+91 98200 11001", joined: "2015-04-01", location: "Mumbai HQ", salary: 450000 },
   { id: "IOTA002", name: "Priya Sharma", email: "hr@iotadiagnostic.in", role: "HR", designation: "HR Manager", department: "HR", managerId: "IOTA001", phone: "+91 98200 11002", joined: "2017-06-12", location: "Mumbai HQ", salary: 145000 },
@@ -126,7 +133,7 @@ export const jobs: Job[] = [
 ];
 
 export const policies = [
-  { id: "POL-1", title: "Attendance & Shift Policy", category: "Attendance", updated: "2026-04-01", summary: "Standard shift is 08:00 AM to 08:00 PM. Check-in after 08:15 AM is marked late.", body: "1. Standard shift timing is 08:00 AM to 08:00 PM IST.\n2. A grace period of 15 minutes applies; check-in after 08:15 AM is marked Late.\n3. Three late marks in a calendar month result in a half-day deduction.\n4. Missed punches must be regularized within 7 days.\n5. Night shift allowance applies for shifts ending after 10:00 PM." },
+  { id: "POL-1", title: "Attendance & Shift Policy", category: "Attendance", updated: "2026-10-29", summary: "Flexible 9-hour shift, any time between 08:00 AM and 08:00 PM. Check-in after 11:00 AM is marked late.", body: "1. Employees work a 9-hour shift, flexible any time within the 08:00 AM to 08:00 PM IST window.\n2. Check-in after 11:00 AM is marked Late, as 9 hours can no longer be completed before 08:00 PM.\n3. Three late marks in a calendar month result in a half-day deduction.\n4. Missed punches must be regularized within 7 days.\n5. All work must end by 08:00 PM; no night shifts." },
   { id: "POL-2", title: "Leave Policy", category: "Leave", updated: "2026-04-01", summary: "Annual entitlement: 12 CL, 10 SL, 18 EL. EL can be carried forward up to 45 days.", body: "1. Casual Leave: 12 days per year, max 3 consecutive days.\n2. Sick Leave: 10 days per year; medical certificate required beyond 2 days.\n3. Earned Leave: 18 days per year, carry-forward up to 45 days.\n4. Leave must be applied at least 3 days in advance except emergencies.\n5. Comp Off must be availed within 60 days." },
   { id: "POL-3", title: "Code of Conduct", category: "Conduct", updated: "2025-12-15", summary: "Professional behaviour, patient confidentiality and zero tolerance for harassment.", body: "1. Treat patients and colleagues with dignity.\n2. Patient data is confidential under applicable data protection laws.\n3. Zero tolerance towards harassment (POSH Act, 2013).\n4. Report conflicts of interest to HR." },
   { id: "POL-4", title: "Biosafety & Lab Hygiene", category: "Safety", updated: "2026-02-10", summary: "PPE mandatory in lab zones, biomedical waste segregation as per BMW Rules 2016.", body: "1. PPE including gloves, coats and masks is mandatory in lab areas.\n2. Segregate biomedical waste into colour-coded bins.\n3. Report needle-stick injuries within 1 hour.\n4. Spill kits must be checked weekly." },

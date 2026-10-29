@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, Panel, Stat, StatusBadge, useUser } from "@/components/hr/ui";
-import { attendanceHistory, holidays, toISO } from "@/lib/data";
+import { attendanceHistory, holidays, LATE_AFTER, SHIFT_HOURS, SHIFT_WINDOW_END, SHIFT_WINDOW_START, toISO } from "@/lib/data";
 import { durationHMS, fmtDate, istClock, istLongDate } from "@/lib/format";
 import { leaveBalance, streak } from "@/lib/hr";
 import { useLeaves, usePunch, useRegs, useReimb, useTickets } from "@/lib/store";
@@ -62,15 +62,15 @@ function Dashboard() {
 
   const checkIn = () => {
     setPunches((p) => [...p.filter((x) => x.date !== today), { date: today, inAt: Date.now(), outAt: null }]);
-    const late = hour > 8 || (hour === 8 && now.getMinutes() > 15);
-    toast.success(`Checked in at ${istClock(now)}`, { description: late ? "Marked as late (after 08:15 AM grace)" : "You're on time. Have a great shift!" });
+    const late = hour > 11 || (hour === 11 && now.getMinutes() > 0);
+    toast.success(`Checked in at ${istClock(now)}`, { description: late ? "Marked as late (after 11:00 AM — 9 hours no longer fit before 08:00 PM)" : "You're on time. Have a great shift!" });
   };
   const checkOut = () => {
     setPunches((p) => p.map((x) => (x.date === today ? { ...x, outAt: Date.now() } : x)));
     toast.success(`Checked out at ${istClock(now)}`);
   };
   const worked = todayPunch?.inAt ? (todayPunch.outAt ?? now.getTime()) - todayPunch.inAt : 0;
-  const shiftPct = Math.min(100, (worked / (12 * 3600 * 1000)) * 100);
+  const shiftPct = Math.min(100, (worked / (SHIFT_HOURS * 3600 * 1000)) * 100);
 
   const quick = [
     { label: "Apply Leave", to: "/apply-leave", icon: CalendarPlus },
@@ -106,8 +106,8 @@ function Dashboard() {
         {/* Shift */}
         <Panel title="Today's shift" action={<StatusBadge status={todayPunch?.outAt ? "Resolved" : todayPunch?.inAt ? "In Progress" : "Pending"} />}>
           <div className="grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-lg bg-muted p-3"><p className="text-muted-foreground">Shift start</p><p className="font-semibold">08:00 AM</p></div>
-            <div className="rounded-lg bg-muted p-3"><p className="text-muted-foreground">Shift end</p><p className="font-semibold">08:00 PM</p></div>
+            <div className="rounded-lg bg-muted p-3"><p className="text-muted-foreground">Window opens</p><p className="font-semibold">{SHIFT_WINDOW_START}</p></div>
+            <div className="rounded-lg bg-muted p-3"><p className="text-muted-foreground">Window closes</p><p className="font-semibold">{SHIFT_WINDOW_END}</p></div>
             <div className="rounded-lg bg-muted p-3"><p className="text-muted-foreground">Checked in</p><p className="font-semibold">{todayPunch?.inAt ? timeOf(todayPunch.inAt) : "—"}</p></div>
             <div className="rounded-lg bg-muted p-3"><p className="text-muted-foreground">Checked out</p><p className="font-semibold">{todayPunch?.outAt ? timeOf(todayPunch.outAt) : "—"}</p></div>
           </div>
@@ -115,7 +115,7 @@ function Dashboard() {
             <p className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground"><Timer className="h-3.5 w-3.5" />Working hours</p>
             <p className="mt-1 font-mono text-4xl font-semibold tabular-nums text-primary">{durationHMS(worked)}</p>
             <Progress value={shiftPct} className="mt-3 h-2" />
-            <p className="mt-1 text-xs text-muted-foreground">{shiftPct.toFixed(0)}% of 12-hour shift</p>
+            <p className="mt-1 text-xs text-muted-foreground">{shiftPct.toFixed(0)}% of {SHIFT_HOURS}-hour shift · flexible {SHIFT_WINDOW_START} – {SHIFT_WINDOW_END}</p>
           </div>
           <div className="mt-5">
             {!todayPunch?.inAt ? (
@@ -140,7 +140,7 @@ function Dashboard() {
               <BarChart data={week.map((d) => ({ day: new Date(d.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric" }), hours: d.hours, status: d.status }))}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
                 <XAxis dataKey="day" tickLine={false} axisLine={false} fontSize={12} />
-                <YAxis domain={[0, 13]} tickLine={false} axisLine={false} fontSize={12} width={28} />
+                <YAxis domain={[0, 10]} tickLine={false} axisLine={false} fontSize={12} width={28} />
                 <Tooltip cursor={{ fill: "var(--muted)" }} formatter={(v: number) => [`${v} h`, "Worked"]} contentStyle={{ borderRadius: 10, border: "1px solid var(--border)" }} />
                 <Bar dataKey="hours" radius={[6, 6, 0, 0]}>
                   {week.map((d, i) => <Cell key={i} fill={d.status === "Late" ? "var(--warning)" : "var(--primary)"} />)}

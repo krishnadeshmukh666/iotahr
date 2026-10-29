@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTable, Empty, Field, PageHeader, Panel, Stat, StatusBadge, useUser } from "@/components/hr/ui";
-import { attendanceHistory, toISO, type AttendanceDay } from "@/lib/data";
+import { attendanceHistory, LATE_AFTER, toISO, type AttendanceDay } from "@/lib/data";
 import { downloadCSV, fmtDate, fmtTime12 } from "@/lib/format";
 import { usePunch } from "@/lib/store";
 import { seo } from "@/lib/seo";
@@ -28,7 +28,7 @@ function Page() {
     const p = punches.find((x) => x.date === toISO(today));
     if (p?.inAt) {
       const inT = t24(p.inAt), outT = p.outAt ? t24(p.outAt) : null;
-      base.push({ date: p.date, in: inT, out: outT, hours: p.outAt ? +((p.outAt - p.inAt) / 3600000).toFixed(2) : 0, status: inT > "08:15" ? "Late" : "Present" });
+      base.push({ date: p.date, in: inT, out: outT, hours: p.outAt ? +((p.outAt - p.inAt) / 3600000).toFixed(2) : 0, status: inT > LATE_AFTER ? "Late" : "Present" });
     }
     return base.reverse();
     // eslint-disable-next-line react-hooks/exhaustive-deps

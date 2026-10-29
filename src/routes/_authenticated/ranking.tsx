@@ -22,7 +22,7 @@ function Page() {
     <>
       <PageHeader title="Ranking" subtitle="Last 30 days · updated daily" actions={<select className="field w-48" value={dept} onChange={(e) => setDept(e.target.value)}><option>All</option>{departments.map((d) => <option key={d}>{d}</option>)}</select>} />
       <Panel className="mb-6">
-        <p className="flex items-start gap-2 text-sm text-muted-foreground"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span><b className="text-foreground">How the score works:</b> 50% attendance rate (days present ÷ working days) + 30% punctuality (on-time check-ins before 08:15 AM) + 20% average hours against the 12-hour shift. Weekends and holidays are excluded.</span></p>
+        <p className="flex items-start gap-2 text-sm text-muted-foreground"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span><b className="text-foreground">How the score works:</b> 50% attendance rate (days present ÷ working days) + 30% punctuality (check-ins by 11:00 AM, so the 9-hour shift still fits before 08:00 PM) + 20% average hours against the 9-hour shift. Weekends and holidays are excluded.</span></p>
       </Panel>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         {list.slice(0, 3).map((r, i) => (
