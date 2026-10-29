@@ -15,6 +15,13 @@
       "when": 1793072905098,
       "tag": "0001_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793251512988,
+      "tag": "0002_biometric_attendance",
+      "breakpoints": true
     }
   ]
 }
