@@ -58,7 +58,7 @@ function SignIn() {
           <h1 className="font-display text-4xl font-semibold leading-tight">Precision in every report.<br />Care for every colleague.</h1>
           <p className="mt-4 text-base opacity-80">Attendance, leave, payroll and HR support for the people behind every diagnosis.</p>
           <ul className="mt-10 space-y-4 text-sm">
-            {[[Clock, "One-tap check-in for the 08:00 AM – 08:00 PM shift"], [Wallet, "Payslips and reimbursements in ₹, anytime"], [ShieldCheck, "Separate access for Employees, HR and Admin"]].map(([I, t], i) => {
+            {[[Clock, "One-tap check-in for the flexible 9-hour shift, 08:00 AM – 08:00 PM"], [Wallet, "Payslips and reimbursements in ₹, anytime"], [ShieldCheck, "Separate access for Employees, HR and Admin"]].map(([I, t], i) => {
               const Icon = I as typeof Clock;
               return <li key={i} className="flex items-center gap-3"><span className="rounded-lg bg-navy-foreground/10 p-2"><Icon className="h-4 w-4" /></span>{t as string}</li>;
             })}
