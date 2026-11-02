@@ -43,7 +43,6 @@ import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminForgotPasswordRouteImport } from './routes/admin_/forgot-password'
 import { Route as AdminLoginRouteImport } from './routes/admin_/login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin_/reset-password'
-import { Route as ApiPublicAttendanceIngestRouteImport } from './routes/api/public/attendance-ingest'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -218,12 +217,6 @@ const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
   path: '/admin/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicAttendanceIngestRoute =
-  ApiPublicAttendanceIngestRouteImport.update({
-    id: '/api/public/attendance-ingest',
-    path: '/api/public/attendance-ingest',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -259,7 +252,6 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/': typeof AdminIndexRoute
-  '/api/public/attendance-ingest': typeof ApiPublicAttendanceIngestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -294,7 +286,6 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin': typeof AdminIndexRoute
-  '/api/public/attendance-ingest': typeof ApiPublicAttendanceIngestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -332,7 +323,6 @@ export interface FileRoutesById {
   '/admin_/login': typeof AdminLoginRoute
   '/admin_/reset-password': typeof AdminResetPasswordRoute
   '/admin/': typeof AdminIndexRoute
-  '/api/public/attendance-ingest': typeof ApiPublicAttendanceIngestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -370,7 +360,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/reset-password'
     | '/admin/'
-    | '/api/public/attendance-ingest'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -405,7 +394,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/reset-password'
     | '/admin'
-    | '/api/public/attendance-ingest'
   id:
     | '__root__'
     | '/'
@@ -442,7 +430,6 @@ export interface FileRouteTypes {
     | '/admin_/login'
     | '/admin_/reset-password'
     | '/admin/'
-    | '/api/public/attendance-ingest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -452,7 +439,6 @@ export interface RootRouteChildren {
   AdminForgotPasswordRoute: typeof AdminForgotPasswordRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
-  ApiPublicAttendanceIngestRoute: typeof ApiPublicAttendanceIngestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -695,13 +681,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/attendance-ingest': {
-      id: '/api/public/attendance-ingest'
-      path: '/api/public/attendance-ingest'
-      fullPath: '/api/public/attendance-ingest'
-      preLoaderRoute: typeof ApiPublicAttendanceIngestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -787,7 +766,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminForgotPasswordRoute: AdminForgotPasswordRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
-  ApiPublicAttendanceIngestRoute: ApiPublicAttendanceIngestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

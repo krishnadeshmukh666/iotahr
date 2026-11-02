@@ -555,17 +555,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      biometric_sync_overview: { Args: never; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
-      }
-      ingest_attendance_punches: {
-        Args: { _device: string; _punches: Json }
-        Returns: Json
       }
       is_admin_staff: { Args: { _user_id: string }; Returns: boolean }
       log_audit: {
@@ -575,10 +570,6 @@ export type Database = {
           _entity_id?: string
           _metadata?: Json
         }
-        Returns: undefined
-      }
-      recalculate_biometric_day: {
-        Args: { _biometric: string; _day: string }
         Returns: undefined
       }
     }
