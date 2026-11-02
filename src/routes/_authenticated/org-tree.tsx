@@ -16,7 +16,7 @@ const reports = (id: string) => employees.filter((e) => e.managerId === id);
 
 /* Classic org-chart connectors: horizontal bar across siblings + vertical drops to each card */
 const chartCss = `
-.org-chart ul { display: flex; justify-content: center; position: relative; padding-top: 28px; }
+.org-chart ul { display: flex; justify-content: flex-start; position: relative; padding-top: 28px; }
 .org-chart li { display: flex; flex-direction: column; align-items: center; position: relative; padding: 28px 10px 0; }
 .org-chart li::before, .org-chart li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 28px; border-top: 2px solid var(--border); }
 .org-chart li::after { right: auto; left: 50%; border-left: 2px solid var(--border); }
@@ -66,7 +66,7 @@ function Page() {
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <Panel className="overflow-x-auto">
           <div className="relative mb-4 max-w-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input className="field pl-9" placeholder="Highlight by name, role, department" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-          <div className="org-chart inline-block min-w-full pb-4">
+          <div className="org-chart inline-block pb-4">
             <ul className="!pt-0">{root.map((r) => <Node key={r.id} e={r} depth={0} q={q} sel={sel} setSel={setSel} />)}</ul>
           </div>
         </Panel>
