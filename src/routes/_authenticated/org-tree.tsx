@@ -14,21 +14,40 @@ export const Route = createFileRoute("/_authenticated/org-tree")({
 
 const reports = (id: string) => employees.filter((e) => e.managerId === id);
 
+/* Classic org-chart connectors: horizontal bar across siblings + vertical drops to each card */
+const chartCss = `
+.org-chart ul { display: flex; justify-content: flex-start; position: relative; padding-top: 28px; }
+.org-chart li { display: flex; flex-direction: column; align-items: center; position: relative; padding: 28px 10px 0; }
+.org-chart li::before, .org-chart li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 28px; border-top: 2px solid var(--border); }
+.org-chart li::after { right: auto; left: 50%; border-left: 2px solid var(--border); }
+.org-chart li:only-child::before, .org-chart li:only-child::after { display: none; }
+.org-chart li:only-child { padding-top: 0; }
+.org-chart li:first-child::before, .org-chart li:last-child::after { border: 0 none; }
+.org-chart li:last-child::before { border-right: 2px solid var(--border); border-radius: 0 6px 0 0; }
+.org-chart li:first-child::after { border-radius: 6px 0 0 0; }
+.org-chart ul ul::before { content: ""; position: absolute; top: 0; left: 50%; width: 0; height: 28px; border-left: 2px solid var(--border); }
+`;
+
 function Node({ e, depth, q, sel, setSel }: { e: Employee; depth: number; q: string; sel: string; setSel: (id: string) => void }) {
   const [open, setOpen] = useState(depth < 2);
   const kids = reports(e.id);
   const match = q && (e.name + e.designation + e.department).toLowerCase().includes(q.toLowerCase());
   return (
     <li>
-      <div className={cn("flex items-center gap-2 rounded-lg border bg-card p-2 pr-3 transition hover:border-primary", sel === e.id && "border-primary bg-accent", match && "ring-2 ring-warning")}>
-        <button onClick={() => setOpen(!open)} className={cn("rounded p-1 text-muted-foreground", !kids.length && "invisible")} aria-label="Toggle">{open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</button>
-        <button onClick={() => setSel(e.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+      <div className={cn("flex w-44 flex-col items-center gap-1 rounded-xl border bg-card p-3 text-center shadow-sm transition hover:border-primary", sel === e.id && "border-primary bg-accent", match && "ring-2 ring-warning")}>
+        <button onClick={() => setSel(e.id)} className="flex flex-col items-center gap-1">
           <Avatar emp={e} size="sm" />
-          <div className="min-w-0"><p className="truncate text-sm font-semibold">{e.name}</p><p className="truncate text-xs text-muted-foreground">{e.designation} · {e.department}</p></div>
+          <p className="text-sm font-semibold leading-tight">{e.name}</p>
+          <p className="text-xs leading-tight text-muted-foreground">{e.designation}</p>
+          <p className="text-[11px] text-muted-foreground/70">{e.department}</p>
         </button>
-        {kids.length > 0 && <span className="rounded-full bg-muted px-2 text-xs font-semibold text-muted-foreground">{kids.length}</span>}
+        {kids.length > 0 && (
+          <button onClick={() => setOpen(!open)} className="mt-1 flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground hover:bg-accent" aria-label="Toggle reports">
+            {open ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}{kids.length}
+          </button>
+        )}
       </div>
-      {open && kids.length > 0 && <ul className="ml-5 mt-2 space-y-2 border-l pl-4">{kids.map((k) => <Node key={k.id} e={k} depth={depth + 1} q={q} sel={sel} setSel={setSel} />)}</ul>}
+      {open && kids.length > 0 && <ul>{kids.map((k) => <Node key={k.id} e={k} depth={depth + 1} q={q} sel={sel} setSel={setSel} />)}</ul>}
     </li>
   );
 }
@@ -42,11 +61,14 @@ function Page() {
   const root = employees.filter((e) => !e.managerId);
   return (
     <>
+      <style>{chartCss}</style>
       <PageHeader title="Organization Tree" subtitle={`${employees.length} people · click anyone to see details`} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <Panel>
+        <Panel className="overflow-x-auto">
           <div className="relative mb-4 max-w-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input className="field pl-9" placeholder="Highlight by name, role, department" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-          <ul className="space-y-2">{root.map((r) => <Node key={r.id} e={r} depth={0} q={q} sel={sel} setSel={setSel} />)}</ul>
+          <div className="org-chart inline-block pb-4">
+            <ul className="!pt-0">{root.map((r) => <Node key={r.id} e={r} depth={0} q={q} sel={sel} setSel={setSel} />)}</ul>
+          </div>
         </Panel>
         <Panel className="h-fit lg:sticky lg:top-24">
           <div className="text-center"><div className="flex justify-center"><Avatar emp={s} size="lg" /></div><p className="mt-3 font-semibold">{s.name}</p><p className="text-sm text-muted-foreground">{s.designation}</p></div>
