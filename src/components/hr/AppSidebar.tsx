@@ -31,13 +31,13 @@ const groups: { label: string; items: Item[]; roles?: string[] }[] = [
     { title: "Separation", url: "/separation", icon: DoorOpen },
   ]},
   { label: "Organization", items: [
-    { title: "Reports", url: "/reports", icon: BarChart3 },
     { title: "Ranking", url: "/ranking", icon: Trophy },
     { title: "Job Openings", url: "/jobs", icon: Briefcase },
     { title: "Policies", url: "/policies", icon: BookOpen },
     { title: "Organization Tree", url: "/org-tree", icon: Network },
   ]},
   { label: "HR Console", roles: ["HR", "Admin"], items: [
+    { title: "Reports", url: "/reports", icon: BarChart3 },
     { title: "Approvals", url: "/approvals", icon: ShieldCheck },
     { title: "Employees", url: "/employees", icon: Users },
   ]},

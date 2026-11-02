@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { DataTable, Field, PageHeader, Panel, useUser } from "@/components/hr/ui";
+import { StaffOnly } from "@/components/hr/StaffOnly";
 import { attendanceHistory, departments, employees, leaveTypes } from "@/lib/data";
 import { downloadCSV } from "@/lib/format";
 import { rankingScore } from "@/lib/hr";
@@ -12,7 +13,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_authenticated/reports")({
   head: () => seo("Reports", "Attendance, leave and employee reports with charts, filters and CSV export."),
-  component: Page,
+  component: () => <StaffOnly><Page /></StaffOnly>,
 });
 
 const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
