@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/hr/Logo";
 import { Field } from "@/components/hr/ui";
 import { supabase } from "@/integrations/supabase/client";
-import { checkLoginLockout, clearLoginFailures, recordLoginFailure } from "@/lib/admin/functions";
+import { adminPasswordSignIn } from "@/lib/admin/functions";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/admin_/login")({
@@ -31,17 +31,10 @@ function AdminLogin() {
     if (!/^\S+@\S+\.\S+$/.test(email) || !pw) return setError("Invalid credentials");
     setLoading(true);
     try {
-      const lock = await checkLoginLockout({ data: { email } });
-      if (lock.locked) {
-        setError(`Too many failed attempts. Try again in about ${lock.retryAfterMinutes} minutes.`);
-        return;
-      }
-      const { error: signInError } = await supabase.auth.signInWithPassword({ email, password: pw });
-      if (signInError) {
-        const res = await recordLoginFailure({ data: { email } });
-        setError(res.locked ? "Too many failed attempts. Account locked for 15 minutes." : "Invalid credentials");
-        return;
-      }
+      const res = await adminPasswordSignIn({ data: { email, password: pw } });
+      if (!res.ok) return setError(res.error);
+      const { error: sessErr } = await supabase.auth.setSession({ access_token: res.access_token, refresh_token: res.refresh_token });
+      if (sessErr) return setError("Invalid credentials");
       // If the user has a verified TOTP factor, require the second step.
       const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       if (aal?.nextLevel === "aal2" && aal.currentLevel === "aal1") {
@@ -52,7 +45,6 @@ function AdminLogin() {
           return;
         }
       }
-      await clearLoginFailures({ data: { email } });
       toast.success("Signed in");
       navigate({ to: "/admin" });
     } finally {
@@ -69,7 +61,6 @@ function AdminLogin() {
       if (cErr) return setError("Could not start verification. Try again.");
       const { error: vErr } = await supabase.auth.mfa.verify({ factorId: mfaFactor, challengeId: challenge.id, code: mfaCode });
       if (vErr) return setError("Incorrect code. Try again.");
-      await clearLoginFailures({ data: { email } });
       toast.success("Signed in");
       navigate({ to: "/admin" });
     } finally {
