@@ -76,7 +76,7 @@ export const holidays = [
 export const leaveTypes = [
   { key: "CL", name: "Casual Leave", total: 12 },
   { key: "SL", name: "Sick Leave", total: 10 },
-  { key: "EL", name: "Earned Leave", total: 18 },
+  { key: "EL", name: "Earned Leave", total: 12 },
   { key: "CO", name: "Comp Off", total: 4 },
   { key: "ML", name: "Menstrual Leave", total: 12 },
 ];
@@ -135,7 +135,7 @@ export const jobs: Job[] = [
 
 export const policies = [
   { id: "POL-1", title: "Attendance & Shift Policy", category: "Attendance", updated: "2026-10-29", summary: "Flexible 9-hour shift, any time between 08:00 AM and 08:00 PM. Check-in after 11:00 AM is marked late.", body: "1. Employees work a 9-hour shift, flexible any time within the 08:00 AM to 08:00 PM IST window.\n2. Check-in after 11:00 AM is marked Late, as 9 hours can no longer be completed before 08:00 PM.\n3. Three late marks in a calendar month result in a half-day deduction.\n4. Missed punches must be regularized within 7 days.\n5. All work must end by 08:00 PM; no night shifts." },
-  { id: "POL-2", title: "Leave Policy", category: "Leave", updated: "2026-04-01", summary: "Annual entitlement: 12 CL, 10 SL, 18 EL. EL can be carried forward up to 45 days.", body: "1. Casual Leave: 12 days per year, max 3 consecutive days.\n2. Sick Leave: 10 days per year; medical certificate required beyond 2 days.\n3. Earned Leave: 18 days per year, carry-forward up to 45 days.\n4. Leave must be applied at least 3 days in advance except emergencies.\n5. Comp Off must be availed within 60 days." },
+  { id: "POL-2", title: "Leave Policy", category: "Leave", updated: "2026-04-01", summary: "Annual entitlement: 12 CL, 10 SL, 12 EL. EL can be carried forward up to 45 days.", body: "1. Casual Leave: 12 days per year, max 3 consecutive days.\n2. Sick Leave: 10 days per year; medical certificate required beyond 2 days.\n3. Earned Leave: 12 days per year, carry-forward up to 45 days.\n4. Leave must be applied at least 3 days in advance except emergencies.\n5. Comp Off must be availed within 60 days." },
   { id: "POL-3", title: "Code of Conduct", category: "Conduct", updated: "2025-12-15", summary: "Professional behaviour, patient confidentiality and zero tolerance for harassment.", body: "1. Treat patients and colleagues with dignity.\n2. Patient data is confidential under applicable data protection laws.\n3. Zero tolerance towards harassment (POSH Act, 2013).\n4. Report conflicts of interest to HR." },
   { id: "POL-4", title: "Biosafety & Lab Hygiene", category: "Safety", updated: "2026-02-10", summary: "PPE mandatory in lab zones, biomedical waste segregation as per BMW Rules 2016.", body: "1. PPE including gloves, coats and masks is mandatory in lab areas.\n2. Segregate biomedical waste into colour-coded bins.\n3. Report needle-stick injuries within 1 hour.\n4. Spill kits must be checked weekly." },
   { id: "POL-5", title: "Travel & Reimbursement Policy", category: "Finance", updated: "2026-01-05", summary: "Claims must be submitted within 30 days with valid receipts.", body: "1. Submit claims within 30 days of expense.\n2. Local travel by cab reimbursed at actuals up to ₹2,000/day.\n3. Meal allowance up to ₹500 per night shift.\n4. Approved claims are paid with the next payroll." },
