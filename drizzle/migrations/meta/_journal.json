@@ -36,6 +36,13 @@
       "when": 1793678799330,
       "tag": "0004_restrict_employee_leave_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793679090543,
+      "tag": "0005_scope_reference_reads_to_members",
+      "breakpoints": true
     }
   ]
 }
