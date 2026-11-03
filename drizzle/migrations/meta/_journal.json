@@ -43,6 +43,13 @@
       "when": 1793679090543,
       "tag": "0005_scope_reference_reads_to_members",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793697002418,
+      "tag": "0006_menstrual_leave_rules",
+      "breakpoints": true
     }
   ]
 }

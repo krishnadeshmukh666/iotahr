@@ -182,6 +182,7 @@ export type Database = {
           joining_date: string
           location: string
           manager_id: string | null
+          menstrual_leave_eligible: boolean
           status: string
           user_id: string | null
         }
@@ -197,6 +198,7 @@ export type Database = {
           joining_date?: string
           location?: string
           manager_id?: string | null
+          menstrual_leave_eligible?: boolean
           status?: string
           user_id?: string | null
         }
@@ -212,6 +214,7 @@ export type Database = {
           joining_date?: string
           location?: string
           manager_id?: string | null
+          menstrual_leave_eligible?: boolean
           status?: string
           user_id?: string | null
         }
@@ -292,8 +295,10 @@ export type Database = {
           decided_by: string | null
           employee_id: string
           from_date: string
+          gap_override_reason: string | null
           id: string
           leave_type_id: string
+          overridden_by: string | null
           reason: string
           status: string
           to_date: string
@@ -305,8 +310,10 @@ export type Database = {
           decided_by?: string | null
           employee_id: string
           from_date: string
+          gap_override_reason?: string | null
           id?: string
           leave_type_id: string
+          overridden_by?: string | null
           reason?: string
           status?: string
           to_date: string
@@ -318,8 +325,10 @@ export type Database = {
           decided_by?: string | null
           employee_id?: string
           from_date?: string
+          gap_override_reason?: string | null
           id?: string
           leave_type_id?: string
+          overridden_by?: string | null
           reason?: string
           status?: string
           to_date?: string
@@ -563,6 +572,8 @@ export type Database = {
         Returns: boolean
       }
       is_admin_staff: { Args: { _user_id: string }; Returns: boolean }
+      is_hr_or_super: { Args: { _user_id: string }; Returns: boolean }
+      is_menstrual_type: { Args: { _type_id: string }; Returns: boolean }
       is_org_member: { Args: { _user_id: string }; Returns: boolean }
       log_audit: {
         Args: {
@@ -572,6 +583,17 @@ export type Database = {
           _metadata?: Json
         }
         Returns: undefined
+      }
+      menstrual_leave_usage: {
+        Args: { _year: number }
+        Returns: {
+          employee_code: string
+          employee_id: string
+          full_name: string
+          leave_date: string
+          overridden: boolean
+          status: string
+        }[]
       }
     }
     Enums: {
