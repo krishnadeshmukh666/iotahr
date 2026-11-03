@@ -563,6 +563,7 @@ export type Database = {
         Returns: boolean
       }
       is_admin_staff: { Args: { _user_id: string }; Returns: boolean }
+      is_org_member: { Args: { _user_id: string }; Returns: boolean }
       log_audit: {
         Args: {
           _action: string
