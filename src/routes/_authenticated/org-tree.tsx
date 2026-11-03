@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, Search, Mail, Phone } from "lucide-react";
 import { Avatar, PageHeader, Panel, useUser } from "@/components/hr/ui";
 import { employees, type Employee } from "@/lib/data";
@@ -70,10 +70,12 @@ function Page() {
       <style>{chartCss}</style>
       <PageHeader title="Organization Tree" subtitle={`${employees.length} people · click anyone to see details`} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <Panel className="overflow-x-auto" ref={scrollRef}>
-          <div className="relative mb-4 max-w-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input className="field pl-9" placeholder="Highlight by name, role, department" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-          <div className="org-chart inline-block pb-4">
-            <ul className="!pt-0">{root.map((r) => <Node key={r.id} e={r} depth={0} q={q} sel={sel} setSel={setSel} />)}</ul>
+        <Panel>
+          <div ref={scrollRef} className="overflow-x-auto">
+            <div className="relative mb-4 max-w-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input className="field pl-9" placeholder="Highlight by name, role, department" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+            <div className="org-chart inline-block pb-4">
+              <ul className="!pt-0">{root.map((r) => <Node key={r.id} e={r} depth={0} q={q} sel={sel} setSel={setSel} />)}</ul>
+            </div>
           </div>
         </Panel>
         <Panel className="h-fit lg:sticky lg:top-24">
