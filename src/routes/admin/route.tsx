@@ -9,7 +9,7 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHead
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Logo } from "@/components/hr/Logo";
 import { supabase } from "@/integrations/supabase/client";
-import { getMyAdminAccess, bootstrapSuperAdmin, type AdminRole } from "@/lib/admin/functions";
+import { getMyAdminAccess, type AdminRole } from "@/lib/admin/functions";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/admin")({
@@ -110,21 +110,7 @@ function AdminLayout() {
             <button onClick={() => signOut()} className="inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent">
               Sign out
             </button>
-            <button
-              onClick={async () => {
-                try {
-                  await bootstrapSuperAdmin();
-                  toast.success("You are now the Super Admin");
-                  window.location.reload();
-                } catch (err: any) {
-                  toast.error(err?.message ?? "Bootstrap not available");
-                }
-              }}
-              className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-              Become the first Super Admin
-            </button>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">The bootstrap button works only once — while no Super Admin exists yet.</p>
         </div>
       </div>
     );
