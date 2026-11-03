@@ -71,8 +71,8 @@ function Page() {
       <PageHeader title="Organization Tree" subtitle={`${employees.length} people · click anyone to see details`} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel>
+          <div className="relative mb-4 max-w-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input className="field pl-9" placeholder="Highlight by name, role, department" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <div ref={scrollRef} className="overflow-x-auto">
-            <div className="relative mb-4 max-w-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input className="field pl-9" placeholder="Highlight by name, role, department" value={q} onChange={(e) => setQ(e.target.value)} /></div>
             <div className="org-chart inline-block pb-4">
               <ul className="!pt-0">{root.map((r) => <Node key={r.id} e={r} depth={0} q={q} sel={sel} setSel={setSel} />)}</ul>
             </div>
