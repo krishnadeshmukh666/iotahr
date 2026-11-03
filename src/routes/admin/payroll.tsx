@@ -98,6 +98,7 @@ function PayrollPage() {
     setLockRun(null);
   };
 
+  const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   const downloadSlip = async (slip: any) => {
     // Payslip PDFs live in the private bucket; generate a short-lived signed URL.
     if (slip.pdf_path) {
@@ -108,10 +109,10 @@ function PayrollPage() {
     const w = window.open("", "_blank");
     if (!w) return;
     const month = new Date(slip.payroll_runs.run_year, slip.payroll_runs.run_month - 1).toLocaleString("en-IN", { month: "long", year: "numeric" });
-    w.document.write(`<html><head><title>Payslip ${month}</title><style>body{font-family:sans-serif;max-width:640px;margin:40px auto}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}h1{font-size:20px}</style></head><body>
-      <h1>Iota Diagnostic Pvt. Ltd. — Payslip</h1><p>${month}</p>
+    w.document.write(`<html><head><title>Payslip ${esc(month)}</title><style>body{font-family:sans-serif;max-width:640px;margin:40px auto}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}h1{font-size:20px}</style></head><body>
+      <h1>Iota Diagnostic Pvt. Ltd. — Payslip</h1><p>${esc(month)}</p>
       <table>
-      <tr><td>Employee</td><td>${slip.employees?.full_name} (${slip.employees?.employee_code})</td></tr>
+      <tr><td>Employee</td><td>${esc(slip.employees?.full_name)} (${esc(slip.employees?.employee_code)})</td></tr>
       <tr><td>Gross</td><td>${inr(slip.gross)}</td></tr>
       <tr><td>Deductions</td><td>${inr(slip.deductions)}</td></tr>
       <tr><td><b>Net pay</b></td><td><b>${inr(slip.net)}</b></td></tr>
