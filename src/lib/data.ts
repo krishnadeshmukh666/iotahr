@@ -79,7 +79,7 @@ export const leaveTypes = [
   { key: "SL", name: "Sick Leave", total: 6 },
   { key: "EL", name: "Earned Leave", total: 12 },
   { key: "CO", name: "Comp Off", total: 4 },
-  { key: "ML", name: "Menstrual Leave", total: 12 },
+  { key: "ML", name: "Menstrual Leave", total: 12 } /* max 1/month, no carry-forward or encashment */,
 ];
 
 export type Status = "Pending" | "Approved" | "Rejected" | "Open" | "In Progress" | "Resolved" | "Closed" | "Paid" | "Withdrawn";
