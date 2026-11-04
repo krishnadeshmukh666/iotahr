@@ -37,6 +37,7 @@ import { Route as AdminAttendanceRouteImport } from './routes/admin/attendance'
 import { Route as AdminAuditRouteImport } from './routes/admin/audit'
 import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
 import { Route as AdminLeaveRouteImport } from './routes/admin/leave'
+import { Route as AdminMenstrualReportRouteImport } from './routes/admin/menstrual-report'
 import { Route as AdminPayrollRouteImport } from './routes/admin/payroll'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
@@ -187,6 +188,11 @@ const AdminLeaveRoute = AdminLeaveRouteImport.update({
   path: '/leave',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminMenstrualReportRoute = AdminMenstrualReportRouteImport.update({
+  id: '/menstrual-report',
+  path: '/menstrual-report',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminPayrollRoute = AdminPayrollRouteImport.update({
   id: '/payroll',
   path: '/payroll',
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/leave': typeof AdminLeaveRoute
+  '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/leave': typeof AdminLeaveRoute
+  '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -316,6 +324,7 @@ export interface FileRoutesById {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/employees': typeof AdminEmployeesRoute
   '/admin/leave': typeof AdminLeaveRoute
+  '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -353,6 +362,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/employees'
     | '/admin/leave'
+    | '/admin/menstrual-report'
     | '/admin/payroll'
     | '/admin/requests'
     | '/admin/settings'
@@ -387,6 +397,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/employees'
     | '/admin/leave'
+    | '/admin/menstrual-report'
     | '/admin/payroll'
     | '/admin/requests'
     | '/admin/settings'
@@ -423,6 +434,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/employees'
     | '/admin/leave'
+    | '/admin/menstrual-report'
     | '/admin/payroll'
     | '/admin/requests'
     | '/admin/settings'
@@ -639,6 +651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLeaveRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/menstrual-report': {
+      id: '/admin/menstrual-report'
+      path: '/menstrual-report'
+      fullPath: '/admin/menstrual-report'
+      preLoaderRoute: typeof AdminMenstrualReportRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/payroll': {
       id: '/admin/payroll'
       path: '/payroll'
@@ -737,6 +756,7 @@ interface AdminRouteRouteChildren {
   AdminAuditRoute: typeof AdminAuditRoute
   AdminEmployeesRoute: typeof AdminEmployeesRoute
   AdminLeaveRoute: typeof AdminLeaveRoute
+  AdminMenstrualReportRoute: typeof AdminMenstrualReportRoute
   AdminPayrollRoute: typeof AdminPayrollRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
@@ -749,6 +769,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAuditRoute: AdminAuditRoute,
   AdminEmployeesRoute: AdminEmployeesRoute,
   AdminLeaveRoute: AdminLeaveRoute,
+  AdminMenstrualReportRoute: AdminMenstrualReportRoute,
   AdminPayrollRoute: AdminPayrollRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
