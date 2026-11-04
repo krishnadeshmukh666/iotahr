@@ -46,6 +46,7 @@ function EmployeesPage() {
     const { error } = await supabase.from("employees").update({
       full_name: String(f.get("full_name")), department: String(f.get("department")),
       designation: String(f.get("designation")), location: String(f.get("location")),
+      menstrual_leave_eligible: f.get("ml_eligible") === "on",
     }).eq("id", editEmp.id);
     setBusy(false);
     if (error) return toast.error("Could not save changes");
@@ -160,6 +161,7 @@ function EmployeesPage() {
                 <Field label="Designation"><input name="designation" className="field" defaultValue={editEmp.designation} /></Field>
                 <Field label="Location"><input name="location" className="field" defaultValue={editEmp.location} /></Field>
               </div>
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="ml_eligible" defaultChecked={!!editEmp.menstrual_leave_eligible} /> Eligible for Menstrual Leave</label>
               {editEmp.user_id && (
                 <div>
                   <p className="mb-2 text-sm font-medium">Roles</p>
