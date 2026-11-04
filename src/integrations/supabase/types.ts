@@ -178,6 +178,7 @@ export type Database = {
           email: string
           employee_code: string
           full_name: string
+          gender: string | null
           id: string
           joining_date: string
           location: string
@@ -194,6 +195,7 @@ export type Database = {
           email: string
           employee_code: string
           full_name: string
+          gender?: string | null
           id?: string
           joining_date?: string
           location?: string
@@ -210,6 +212,7 @@ export type Database = {
           email?: string
           employee_code?: string
           full_name?: string
+          gender?: string | null
           id?: string
           joining_date?: string
           location?: string
