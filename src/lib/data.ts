@@ -12,6 +12,7 @@ export interface Employee {
   joined: string; // ISO
   location: string;
   salary: number; // monthly gross ₹
+  mlEligible?: boolean; // eligible for Menstrual Leave (set by HR)
 }
 
 const avatarColors = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
@@ -27,7 +28,7 @@ export const LATE_AFTER = "11:00"; // 24h, compared against HH:MM check-in strin
 
 export const employees: Employee[] = [
   { id: "IOTA001", name: "Dr. Rajesh Menon", email: "admin@iotadiagnostic.in", role: "Admin", designation: "Chief Executive Officer", department: "Administration", managerId: null, phone: "+91 98200 11001", joined: "2015-04-01", location: "Mumbai HQ", salary: 450000 },
-  { id: "IOTA002", name: "Priya Sharma", email: "hr@iotadiagnostic.in", role: "HR", designation: "HR Manager", department: "HR", managerId: "IOTA001", phone: "+91 98200 11002", joined: "2017-06-12", location: "Mumbai HQ", salary: 145000 },
+  { mlEligible: true, id: "IOTA002", name: "Priya Sharma", email: "hr@iotadiagnostic.in", role: "HR", designation: "HR Manager", department: "HR", managerId: "IOTA001", phone: "+91 98200 11002", joined: "2017-06-12", location: "Mumbai HQ", salary: 145000 },
   { id: "IOTA003", name: "Dr. Ananya Iyer", email: "ananya.iyer@iotadiagnostic.in", role: "Employee", designation: "Head of Pathology", department: "Pathology", managerId: "IOTA001", phone: "+91 98200 11003", joined: "2016-09-05", location: "Mumbai HQ", salary: 260000 },
   { id: "IOTA004", name: "Dr. Vikram Singh", email: "vikram.singh@iotadiagnostic.in", role: "Employee", designation: "Head of Radiology", department: "Radiology", managerId: "IOTA001", phone: "+91 98200 11004", joined: "2018-01-15", location: "Pune Centre", salary: 240000 },
   { id: "IOTA005", name: "Arjun Patel", email: "employee@iotadiagnostic.in", role: "Employee", designation: "Senior Lab Technician", department: "Laboratory", managerId: "IOTA008", phone: "+91 98200 11005", joined: "2020-03-02", location: "Mumbai HQ", salary: 62000 },
@@ -39,7 +40,7 @@ export const employees: Employee[] = [
   { id: "IOTA011", name: "Aditya Rao", email: "aditya.rao@iotadiagnostic.in", role: "Employee", designation: "IT Manager", department: "IT", managerId: "IOTA001", phone: "+91 98200 11011", joined: "2019-01-07", location: "Mumbai HQ", salary: 125000 },
   { id: "IOTA012", name: "Sneha Desai", email: "sneha.desai@iotadiagnostic.in", role: "Employee", designation: "Accounts Executive", department: "Finance", managerId: "IOTA010", phone: "+91 98200 11012", joined: "2022-04-18", location: "Mumbai HQ", salary: 48000 },
   { id: "IOTA013", name: "Karan Mehta", email: "karan.mehta@iotadiagnostic.in", role: "Employee", designation: "Systems Administrator", department: "IT", managerId: "IOTA011", phone: "+91 98200 11013", joined: "2021-09-13", location: "Pune Centre", salary: 70000 },
-  { id: "IOTA014", name: "Pooja Verma", email: "pooja.verma@iotadiagnostic.in", role: "Employee", designation: "Phlebotomist", department: "Laboratory", managerId: "IOTA008", phone: "+91 98200 11014", joined: "2023-01-09", location: "Thane Centre", salary: 32000 },
+  { id: "IOTA014", name: "Pooja Verma", email: "pooja.verma@iotadiagnostic.in", role: "Employee", designation: "Phlebotomist", department: "Laboratory", managerId: "IOTA008", phone: "+91 98200 11014", joined: "2023-01-09", location: "Thane Centre", salary: 32000, mlEligible: true },
   { id: "IOTA015", name: "Imran Khan", email: "imran.khan@iotadiagnostic.in", role: "Employee", designation: "Front Desk Coordinator", department: "Operations", managerId: "IOTA009", phone: "+91 98200 11015", joined: "2022-10-03", location: "Thane Centre", salary: 30000 },
   { id: "IOTA016", name: "Divya Pillai", email: "divya.pillai@iotadiagnostic.in", role: "Employee", designation: "HR Executive", department: "HR", managerId: "IOTA002", phone: "+91 98200 11016", joined: "2023-06-19", location: "Mumbai HQ", salary: 45000 },
   { id: "IOTA017", name: "Harsh Agarwal", email: "harsh.agarwal@iotadiagnostic.in", role: "Employee", designation: "MRI Technologist", department: "Radiology", managerId: "IOTA004", phone: "+91 98200 11017", joined: "2020-12-01", location: "Pune Centre", salary: 64000 },
@@ -78,7 +79,7 @@ export const leaveTypes = [
   { key: "SL", name: "Sick Leave", total: 6 },
   { key: "EL", name: "Earned Leave", total: 12 },
   { key: "CO", name: "Comp Off", total: 4 },
-  { key: "ML", name: "Menstrual Leave", total: 12 },
+  { key: "ML", name: "Menstrual Leave", total: 12 } /* max 1/month, no carry-forward or encashment */,
 ];
 
 export type Status = "Pending" | "Approved" | "Rejected" | "Open" | "In Progress" | "Resolved" | "Closed" | "Paid" | "Withdrawn";
@@ -135,7 +136,7 @@ export const jobs: Job[] = [
 
 export const policies = [
   { id: "POL-1", title: "Attendance & Shift Policy", category: "Attendance", updated: "2026-10-29", summary: "Flexible 9-hour shift, any time between 08:00 AM and 08:00 PM. Check-in after 11:00 AM is marked late.", body: "1. Employees work a 9-hour shift, flexible any time within the 08:00 AM to 08:00 PM IST window.\n2. Check-in after 11:00 AM is marked Late, as 9 hours can no longer be completed before 08:00 PM.\n3. Three late marks in a calendar month result in a half-day deduction.\n4. Missed punches must be regularized within 7 days.\n5. All work must end by 08:00 PM; no night shifts." },
-  { id: "POL-2", title: "Leave Policy", category: "Leave", updated: "2026-04-01", summary: "Annual entitlement: 12 CL, 6 SL, 12 EL. EL can be carried forward up to 45 days.", body: "1. Casual Leave: 12 days per year, max 3 consecutive days.\n2. Sick Leave: 6 days per year; medical certificate required beyond 2 days.\n3. Earned Leave: 12 days per year, carry-forward up to 45 days.\n4. Leave must be applied at least 3 days in advance except emergencies.\n5. Comp Off must be availed within 60 days." },
+  { id: "POL-2", title: "Leave Policy", category: "Leave", updated: "2026-04-01", summary: "Annual entitlement: 12 CL, 6 SL, 12 EL. EL can be carried forward up to 45 days.", body: "1. Casual Leave: 12 days per year, max 3 consecutive days.\n2. Sick Leave: 6 days per year; medical certificate required beyond 2 days.\n3. Earned Leave: 12 days per year, carry-forward up to 45 days.\n4. Leave must be applied at least 3 days in advance except emergencies.\n5. Comp Off must be availed within 60 days.\n6. Menstrual Leave (eligible employees only): max 1 day per calendar month, at least 21 days between requests. No carry-forward or encashment. The leave type is visible only to HR and Super Admin." },
   { id: "POL-3", title: "Code of Conduct", category: "Conduct", updated: "2025-12-15", summary: "Professional behaviour, patient confidentiality and zero tolerance for harassment.", body: "1. Treat patients and colleagues with dignity.\n2. Patient data is confidential under applicable data protection laws.\n3. Zero tolerance towards harassment (POSH Act, 2013).\n4. Report conflicts of interest to HR." },
   { id: "POL-4", title: "Biosafety & Lab Hygiene", category: "Safety", updated: "2026-02-10", summary: "PPE mandatory in lab zones, biomedical waste segregation as per BMW Rules 2016.", body: "1. PPE including gloves, coats and masks is mandatory in lab areas.\n2. Segregate biomedical waste into colour-coded bins.\n3. Report needle-stick injuries within 1 hour.\n4. Spill kits must be checked weekly." },
   { id: "POL-5", title: "Travel & Reimbursement Policy", category: "Finance", updated: "2026-01-05", summary: "Claims must be submitted within 30 days with valid receipts.", body: "1. Submit claims within 30 days of expense.\n2. Local travel by cab reimbursed at actuals up to ₹2,000/day.\n3. Meal allowance up to ₹500 per night shift.\n4. Approved claims are paid with the next payroll." },

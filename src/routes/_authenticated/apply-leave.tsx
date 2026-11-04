@@ -10,6 +10,8 @@ import { daysBetween, fmtDate } from "@/lib/format";
 import { leaveBalance } from "@/lib/hr";
 import { nextId, useLeaves } from "@/lib/store";
 import { seo } from "@/lib/seo";
+import { checkMenstrualLeave, ML_KEY } from "@/lib/menstrual";
+import { employees } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/apply-leave")({
   head: () => seo("Apply Leave", "Apply for casual, sick, earned or comp-off leave and track approval status."),
@@ -23,7 +25,8 @@ function Page() {
   const [form, setForm] = useState({ type: "CL", from: today, to: today, halfDay: false, reason: "", attachment: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
-  const balance = leaveBalance(leaves, user.id);
+  const eligible = !!employees.find((e) => e.id === user.id)?.mlEligible;
+  const balance = leaveBalance(leaves, user.id).filter((b) => b.key !== ML_KEY || eligible);
   const days = form.halfDay ? 0.5 : form.to >= form.from ? daysBetween(form.from, form.to) : 0;
   const sel = balance.find((b) => b.key === form.type)!;
   const mine = leaves.filter((l) => l.empId === user.id).sort((a, b) => b.appliedOn.localeCompare(a.appliedOn));
@@ -33,6 +36,10 @@ function Page() {
     const er: Record<string, string> = {};
     if (form.to < form.from) er.to = "End date can't be before start date";
     if (days > sel.available - sel.pending) er.type = `Only ${sel.available - sel.pending} day(s) of ${sel.name} available`;
+    if (form.type === ML_KEY) {
+      const r = checkMenstrualLeave(leaves.filter((l) => l.empId === user.id), { from: form.from, to: form.halfDay ? form.from : form.to, days }, { eligible });
+      if (r.error) er.type = r.nextEligible ? `${r.error} Next eligible date: ${fmtDate(r.nextEligible)}` : r.error;
+    }
     if (form.reason.trim().length < 5) er.reason = "Please give a short reason (min 5 characters)";
     if (form.type === "SL" && days > 2 && !form.attachment) er.attachment = "Medical certificate required for sick leave over 2 days";
     if (leaves.some((l) => l.empId === user.id && ["Pending", "Approved"].includes(l.status) && l.from <= form.to && l.to >= form.from)) er.from = "Overlaps with an existing leave request";
@@ -63,8 +70,9 @@ function Page() {
         <Panel title="New request">
           <form onSubmit={submit} className="space-y-4" noValidate>
             <Field label="Leave type" error={errors.type}>
-              <select className="field" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{leaveTypes.map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</select>
+              <select className="field" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{leaveTypes.filter((t) => t.key !== ML_KEY || eligible).map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</select>
             </Field>
+            {form.type === ML_KEY && <p className="text-xs text-muted-foreground">1 day per calendar month, at least 21 days apart. No carry-forward or encashment. Shown to your manager as "Personal Leave".</p>}
             <label className="flex items-center justify-between text-sm font-medium">Half day <Switch checked={form.halfDay} onCheckedChange={(v) => setForm({ ...form, halfDay: v })} /></label>
             <div className="grid grid-cols-2 gap-3">
               <Field label="From" error={errors.from}><input type="date" className="field" value={form.from} onChange={(e) => setForm({ ...form, from: e.target.value })} /></Field>

@@ -31,6 +31,7 @@ const items: Item[] = [
   { title: "Employees", url: "/admin/employees", icon: Users, roles: ["super_admin", "hr_admin"] },
   { title: "Attendance", url: "/admin/attendance", icon: Clock, roles: ["super_admin", "hr_admin", "manager"] },
   { title: "Leave", url: "/admin/leave", icon: CalendarDays, roles: ALL },
+  { title: "ML Usage Report", url: "/admin/menstrual-report", icon: CalendarDays, roles: ["super_admin", "hr_admin"] },
   { title: "Payroll", url: "/admin/payroll", icon: Wallet, roles: ["super_admin", "payroll_admin"] },
   { title: "HR Requests", url: "/admin/requests", icon: LifeBuoy, roles: ["super_admin", "hr_admin"] },
   { title: "Announcements", url: "/admin/announcements", icon: Megaphone, roles: ["super_admin", "hr_admin"] },
