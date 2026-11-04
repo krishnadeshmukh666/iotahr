@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  employees, DEMO_PASSWORD, seedLeaves, seedRegularizations, seedTickets, seedReimbursements,
+  employees, seedLeaves, seedRegularizations, seedTickets, seedReimbursements,
   seedAssets, seedNotifications, type Employee, type LeaveRequest, type Regularization, type Ticket,
   type Reimbursement, type Asset, type Notice, type Separation,
 } from "./data";
@@ -51,22 +51,39 @@ export const useApplications = () => useStored<{ jobId: string; empId: string; n
 export interface Punch { date: string; inAt: number | null; outAt: number | null; }
 export const usePunch = (empId: string) => useStored<Punch[]>("punch:" + empId, []);
 
-// ---- Mock auth ----
-export function login(identifier: string, password: string, remember: boolean): Employee | string {
-  const id = identifier.trim().toLowerCase();
-  const emp = employees.find((e) => e.email.toLowerCase() === id || e.id.toLowerCase() === id);
-  if (!emp) return "No account found with that email or employee ID.";
-  if (password !== DEMO_PASSWORD) return "Incorrect password. Try the demo password shown below.";
-  (remember ? localStorage : sessionStorage).setItem(KEY + "session", emp.id);
-  return emp;
+// ---- Auth (real backend accounts; the HR profile is matched by work email) ----
+export async function login(identifier: string, password: string): Promise<string | null> {
+  const { adminPasswordSignIn } = await import("./admin/functions");
+  const res = await adminPasswordSignIn({ data: { email: identifier.trim(), password } });
+  if (!res.ok) return res.error;
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { error } = await supabase.auth.setSession({ access_token: res.access_token, refresh_token: res.refresh_token });
+  return error ? "Could not start your session. Please try again." : null;
 }
-export function logout() {
-  localStorage.removeItem(KEY + "session");
-  sessionStorage.removeItem(KEY + "session");
+export async function logout() {
+  const { supabase } = await import("@/integrations/supabase/client");
+  await supabase.auth.signOut();
 }
-export function currentUserId(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem(KEY + "session") ?? sessionStorage.getItem(KEY + "session");
+/** Resolves the signed-in user from the verified backend session (never from browser-stored IDs). */
+export async function loadSessionUser(): Promise<Employee | null> {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+  const [{ data: roleRows }, { data: emp }] = await Promise.all([
+    supabase.from("user_roles").select("role").eq("user_id", user.id),
+    supabase.from("employees").select("*").eq("user_id", user.id).maybeSingle(),
+  ]);
+  const roles = (roleRows ?? []).map((r) => r.role as string);
+  const role: Employee["role"] = roles.includes("super_admin") ? "Admin" : roles.includes("hr_admin") ? "HR" : "Employee";
+  const email = (user.email ?? "").toLowerCase();
+  const mock = employees.find((e) => e.email.toLowerCase() === email);
+  if (mock) return { ...mock, role, mlEligible: emp?.menstrual_leave_eligible ?? mock.mlEligible };
+  return {
+    id: emp?.employee_code ?? user.id.slice(0, 8), name: emp?.full_name ?? email, email, role,
+    designation: emp?.designation ?? "", department: emp?.department ?? "", managerId: null, phone: "",
+    joined: emp?.joining_date ?? new Date().toISOString().slice(0, 10), location: emp?.location ?? "", salary: 0,
+    mlEligible: emp?.menstrual_leave_eligible ?? false,
+  };
 }
 export const getEmployee = (id: string | null | undefined) => employees.find((e) => e.id === id);
 

@@ -7,13 +7,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Logo } from "@/components/hr/Logo";
 import { Field } from "@/components/hr/ui";
-import { DEMO_PASSWORD, demoAccounts, employees } from "@/lib/data";
-import { currentUserId, login } from "@/lib/store";
+import { employees } from "@/lib/data";
+import { loadSessionUser, login } from "@/lib/store";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   ssr: false,
-  beforeLoad: () => { if (currentUserId()) throw redirect({ to: "/dashboard" }); },
+  beforeLoad: async () => { if (await loadSessionUser()) throw redirect({ to: "/dashboard" }); },
   head: () => seo("Sign in", "Sign in to the Iota Diagnostic HRMS to manage attendance, leave, payslips and HR requests."),
   component: SignIn,
 });
@@ -29,22 +29,20 @@ function SignIn() {
   const [forgot, setForgot] = useState(false);
   const [fpEmail, setFpEmail] = useState("");
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const er: typeof errors = {};
-    if (!id.trim()) er.id = "Enter your email or employee ID";
+    if (!/^\S+@\S+\.\S+$/.test(id.trim())) er.id = "Enter your work email";
     if (!pw) er.pw = "Enter your password";
     else if (pw.length < 6) er.pw = "Password must be at least 6 characters";
     setErrors(er);
     if (Object.keys(er).length) return;
     setLoading(true);
-    setTimeout(() => {
-      const res = login(id, pw, remember);
-      setLoading(false);
-      if (typeof res === "string") return setErrors({ form: res });
-      toast.success(`Welcome back, ${res.name.split(" ")[res.name.startsWith("Dr.") ? 1 : 0]}!`);
-      navigate({ to: "/dashboard" });
-    }, 600);
+    const err = await login(id, pw);
+    setLoading(false);
+    if (err) return setErrors({ form: err });
+    toast.success("Welcome back!");
+    navigate({ to: "/dashboard" });
   };
 
   return (
@@ -92,15 +90,6 @@ function SignIn() {
             <Button type="submit" className="h-11 w-full" disabled={loading}>{loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Sign in</Button>
           </form>
 
-          <div className="mt-8 rounded-xl border bg-card p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Demo accounts · password <span className="font-mono text-foreground">{DEMO_PASSWORD}</span></p>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {demoAccounts.map((a) => (
-                <button key={a.role} type="button" onClick={() => { setId(a.email); setPw(DEMO_PASSWORD); setErrors({}); }}
-                  className="rounded-lg border px-2 py-2 text-sm font-medium transition hover:border-primary hover:bg-accent">{a.role}</button>
-              ))}
-            </div>
-          </div>
         </div>
       </main>
 
