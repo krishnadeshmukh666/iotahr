@@ -6,13 +6,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { AppSidebar } from "@/components/hr/AppSidebar";
 import { Avatar, UserContext } from "@/components/hr/ui";
-import { currentUserId, getEmployee, logout, useNotices } from "@/lib/store";
+import { loadSessionUser, logout, useNotices } from "@/lib/store";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: () => {
-    const user = getEmployee(currentUserId());
+  beforeLoad: async () => {
+    const user = await loadSessionUser();
     if (!user) throw redirect({ to: "/" });
     return { user };
   },
@@ -55,7 +55,7 @@ function Layout() {
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => navigate({ to: "/org-tree" })}><UserIcon className="mr-2 h-4 w-4" />My place in org</DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => { logout(); toast.success("Signed out"); navigate({ to: "/", replace: true }); }}>
+                    <DropdownMenuItem onClick={async () => { await logout(); toast.success("Signed out"); navigate({ to: "/", replace: true }); }}>
                       <LogOut className="mr-2 h-4 w-4" />Sign out
                     </DropdownMenuItem>
                   </DropdownMenuContent>

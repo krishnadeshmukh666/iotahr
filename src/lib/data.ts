@@ -47,12 +47,6 @@ export const employees: Employee[] = [
   { id: "IOTA018", name: "Lakshmi Krishnan", email: "lakshmi.k@iotadiagnostic.in", role: "Employee", designation: "Admin Executive", department: "Administration", managerId: "IOTA001", phone: "+91 98200 11018", joined: "2021-05-24", location: "Mumbai HQ", salary: 40000 },
 ];
 
-export const DEMO_PASSWORD = "Iota@123";
-export const demoAccounts = [
-  { role: "Employee" as Role, email: "employee@iotadiagnostic.in", id: "IOTA005" },
-  { role: "HR" as Role, email: "hr@iotadiagnostic.in", id: "IOTA002" },
-  { role: "Admin" as Role, email: "admin@iotadiagnostic.in", id: "IOTA001" },
-];
 
 export const departments = ["HR", "Laboratory", "Pathology", "Radiology", "Operations", "Finance", "Administration", "IT"];
 

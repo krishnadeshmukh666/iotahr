@@ -34,7 +34,10 @@ export const getMyAdminAccess = createServerFn({ method: "POST" })
 
 // ---- Invite a new user (Super Admin only) ----
 const inviteSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email().max(200).refine(
+    (e) => e.trim().toLowerCase().endsWith("@" + (process.env.ALLOWED_INVITE_DOMAIN ?? "iotadiagnostic.in").toLowerCase()),
+    "Invites are limited to company email addresses.",
+  ),
   fullName: z.string().min(2).max(120),
   role: z.enum(["super_admin", "hr_admin", "payroll_admin", "manager", "employee"]),
   employeeCode: z.string().min(2).max(20),
@@ -143,14 +146,20 @@ export const adminPasswordSignIn = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { createClient } = await import("@supabase/supabase-js");
     const email = data.email.trim().toLowerCase();
-    const { data: row } = await supabaseAdmin.from("login_attempts").select("attempts, locked_until").eq("email", email).maybeSingle();
-    if (row?.locked_until && new Date(row.locked_until).getTime() > Date.now()) {
-      return { ok: false as const, error: "Too many failed attempts. Try again later." };
-    }
     const anon = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: auth, error } = await anon.auth.signInWithPassword({ email, password: data.password });
+    const { data: row } = await supabaseAdmin.from("login_attempts").select("attempts, locked_until").eq("email", email).maybeSingle();
+    const isLocked = !!row?.locked_until && new Date(row.locked_until).getTime() > Date.now();
+    // Lock state is never revealed before the password is verified: wrong passwords always get the same reply.
+    if (isLocked) {
+      if (auth?.session) {
+        await anon.auth.signOut();
+        return { ok: false as const, error: "Too many failed attempts. Try again later." };
+      }
+      return { ok: false as const, error: "Invalid credentials" };
+    }
     if (error || !auth.session) {
       const attempts = (row?.attempts ?? 0) + 1;
       const locked = attempts >= MAX_ATTEMPTS;
@@ -159,7 +168,7 @@ export const adminPasswordSignIn = createServerFn({ method: "POST" })
         attempts: locked ? 0 : attempts,
         locked_until: locked ? new Date(Date.now() + LOCK_MINUTES * 60000).toISOString() : null,
       });
-      return { ok: false as const, error: locked ? "Too many failed attempts. Account locked for 15 minutes." : "Invalid credentials" };
+      return { ok: false as const, error: "Invalid credentials" };
     }
     if (row) await supabaseAdmin.from("login_attempts").delete().eq("email", email);
     return { ok: true as const, access_token: auth.session.access_token, refresh_token: auth.session.refresh_token };
