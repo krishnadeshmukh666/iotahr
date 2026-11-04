@@ -50,7 +50,7 @@ function Page() {
           </TabsList>
           <TabsContent value="leave">{pl.length === 0 ? <Empty text="No pending leave." /> : (
             <DataTable head={["Employee", "Type", "Dates", "Days", "Reason", ""]}>
-              {pl.map((l) => <tr key={l.id}><td className="font-medium">{name(l.empId)}</td><td>{displayLeaveType(l.type, user.role !== "Employee")}</td><td className="whitespace-nowrap">{fmtDate(l.from)} – {fmtDate(l.to)}</td><td>{l.days}</td><td className="max-w-48 truncate">{l.reason}</td><td><Actions onDecide={(s) => decide(setLeaves, l.id, s)} /></td></tr>)}
+              {pl.map((l) => <tr key={l.id}><td className="font-medium">{name(l.empId)}</td><td>{displayLeaveType(l.type, true)}</td><td className="whitespace-nowrap">{fmtDate(l.from)} – {fmtDate(l.to)}</td><td>{l.days}</td><td className="max-w-48 truncate">{l.reason}</td><td><Actions onDecide={(s) => decide(setLeaves, l.id, s)} /></td></tr>)}
             </DataTable>)}
           </TabsContent>
           <TabsContent value="reg">{pr.length === 0 ? <Empty text="No pending regularizations." /> : (
