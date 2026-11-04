@@ -7,6 +7,7 @@ import { employees, holidays, toISO } from "@/lib/data";
 import { useLeaves } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
+import { displayLeaveType } from "@/lib/menstrual";
 
 export const Route = createFileRoute("/_authenticated/leave-calendar")({
   head: () => seo("Leave Calendar", "Monthly and weekly view of approved leave, pending requests and holidays."),
@@ -69,7 +70,7 @@ function Page() {
                   {ev.holiday && <div className="truncate rounded bg-primary/15 px-1.5 py-0.5 text-[11px] font-medium text-primary">{ev.holiday.name}</div>}
                   {ev.leaves.map((l) => (
                     <div key={l.id} title={l.reason} className={cn("truncate rounded px-1.5 py-0.5 text-[11px] font-medium", l.status === "Approved" ? "bg-success/15 text-success" : "bg-warning/25 text-warning-foreground")}>
-                      {scope === "team" ? employees.find((e) => e.id === l.empId)?.name.split(" ").slice(-1)[0] + " · " : ""}{l.type}
+                      {scope === "team" ? employees.find((e) => e.id === l.empId)?.name.split(" ").slice(-1)[0] + " · " : ""}{displayLeaveType(l.type, l.empId === user.id || user.role !== "Employee")}
                     </div>
                   ))}
                 </div>

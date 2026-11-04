@@ -12,6 +12,7 @@ export interface Employee {
   joined: string; // ISO
   location: string;
   salary: number; // monthly gross ₹
+  mlEligible?: boolean; // eligible for Menstrual Leave (set by HR)
 }
 
 const avatarColors = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
@@ -27,7 +28,7 @@ export const LATE_AFTER = "11:00"; // 24h, compared against HH:MM check-in strin
 
 export const employees: Employee[] = [
   { id: "IOTA001", name: "Dr. Rajesh Menon", email: "admin@iotadiagnostic.in", role: "Admin", designation: "Chief Executive Officer", department: "Administration", managerId: null, phone: "+91 98200 11001", joined: "2015-04-01", location: "Mumbai HQ", salary: 450000 },
-  { id: "IOTA002", name: "Priya Sharma", email: "hr@iotadiagnostic.in", role: "HR", designation: "HR Manager", department: "HR", managerId: "IOTA001", phone: "+91 98200 11002", joined: "2017-06-12", location: "Mumbai HQ", salary: 145000 },
+  { mlEligible: true, id: "IOTA002", name: "Priya Sharma", email: "hr@iotadiagnostic.in", role: "HR", designation: "HR Manager", department: "HR", managerId: "IOTA001", phone: "+91 98200 11002", joined: "2017-06-12", location: "Mumbai HQ", salary: 145000 },
   { id: "IOTA003", name: "Dr. Ananya Iyer", email: "ananya.iyer@iotadiagnostic.in", role: "Employee", designation: "Head of Pathology", department: "Pathology", managerId: "IOTA001", phone: "+91 98200 11003", joined: "2016-09-05", location: "Mumbai HQ", salary: 260000 },
   { id: "IOTA004", name: "Dr. Vikram Singh", email: "vikram.singh@iotadiagnostic.in", role: "Employee", designation: "Head of Radiology", department: "Radiology", managerId: "IOTA001", phone: "+91 98200 11004", joined: "2018-01-15", location: "Pune Centre", salary: 240000 },
   { id: "IOTA005", name: "Arjun Patel", email: "employee@iotadiagnostic.in", role: "Employee", designation: "Senior Lab Technician", department: "Laboratory", managerId: "IOTA008", phone: "+91 98200 11005", joined: "2020-03-02", location: "Mumbai HQ", salary: 62000 },
@@ -39,7 +40,7 @@ export const employees: Employee[] = [
   { id: "IOTA011", name: "Aditya Rao", email: "aditya.rao@iotadiagnostic.in", role: "Employee", designation: "IT Manager", department: "IT", managerId: "IOTA001", phone: "+91 98200 11011", joined: "2019-01-07", location: "Mumbai HQ", salary: 125000 },
   { id: "IOTA012", name: "Sneha Desai", email: "sneha.desai@iotadiagnostic.in", role: "Employee", designation: "Accounts Executive", department: "Finance", managerId: "IOTA010", phone: "+91 98200 11012", joined: "2022-04-18", location: "Mumbai HQ", salary: 48000 },
   { id: "IOTA013", name: "Karan Mehta", email: "karan.mehta@iotadiagnostic.in", role: "Employee", designation: "Systems Administrator", department: "IT", managerId: "IOTA011", phone: "+91 98200 11013", joined: "2021-09-13", location: "Pune Centre", salary: 70000 },
-  { id: "IOTA014", name: "Pooja Verma", email: "pooja.verma@iotadiagnostic.in", role: "Employee", designation: "Phlebotomist", department: "Laboratory", managerId: "IOTA008", phone: "+91 98200 11014", joined: "2023-01-09", location: "Thane Centre", salary: 32000 },
+  { id: "IOTA014", name: "Pooja Verma", email: "pooja.verma@iotadiagnostic.in", role: "Employee", designation: "Phlebotomist", department: "Laboratory", managerId: "IOTA008", phone: "+91 98200 11014", joined: "2023-01-09", location: "Thane Centre", salary: 32000, mlEligible: true },
   { id: "IOTA015", name: "Imran Khan", email: "imran.khan@iotadiagnostic.in", role: "Employee", designation: "Front Desk Coordinator", department: "Operations", managerId: "IOTA009", phone: "+91 98200 11015", joined: "2022-10-03", location: "Thane Centre", salary: 30000 },
   { id: "IOTA016", name: "Divya Pillai", email: "divya.pillai@iotadiagnostic.in", role: "Employee", designation: "HR Executive", department: "HR", managerId: "IOTA002", phone: "+91 98200 11016", joined: "2023-06-19", location: "Mumbai HQ", salary: 45000 },
   { id: "IOTA017", name: "Harsh Agarwal", email: "harsh.agarwal@iotadiagnostic.in", role: "Employee", designation: "MRI Technologist", department: "Radiology", managerId: "IOTA004", phone: "+91 98200 11017", joined: "2020-12-01", location: "Pune Centre", salary: 64000 },
