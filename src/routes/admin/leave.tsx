@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, Loader2, Plus, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BarChart3, Check, Loader2, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -25,6 +26,31 @@ function LeavePage() {
   const [decide, setDecide] = useState<{ row: any; status: "approved" | "rejected" } | null>(null);
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
+  const [recordOpen, setRecordOpen] = useState(false);
+  const { data: emps = [] } = useQuery({
+    queryKey: ["admin-leave-emps"],
+    queryFn: async () => (await supabase.from("employees").select("id, full_name, employee_code").order("full_name")).data ?? [],
+  });
+
+  const recordLeave = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const from = String(f.get("from")), to = String(f.get("to") || from);
+    const days = Math.round((new Date(to).getTime() - new Date(from).getTime()) / 86400000) + 1;
+    const override = String(f.get("override") || "").trim();
+    setBusy(true);
+    const { data: row, error } = await supabase.from("leave_requests").insert({
+      employee_id: String(f.get("employee")), leave_type_id: String(f.get("type")),
+      from_date: from, to_date: to, days, reason: String(f.get("reason")), status: "approved",
+      gap_override_reason: override || null,
+    }).select("id").single();
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    await logAuditEvent({ data: { action: "record_leave", entity: "leave_requests", entityId: row.id, metadata: override ? { gap_override: true } : {} } });
+    toast.success("Leave recorded");
+    setRecordOpen(false);
+    qc.invalidateQueries({ queryKey: ["admin-leave-requests"] });
+  };
 
   const { data: requests = [], isLoading } = useQuery({
     queryKey: ["admin-leave-requests"],
@@ -53,7 +79,7 @@ function LeavePage() {
     setBusy(true);
     const { error } = await supabase.from("leave_requests").update({ status: decide.status, approver_comment: comment || null }).eq("id", decide.row.id);
     setBusy(false);
-    if (error) return toast.error("Could not update the request — you may not have permission for this employee.");
+    if (error) return toast.error(error.message || "Could not update the request — you may not have permission for this employee.");
     await logAuditEvent({ data: { action: `leave_${decide.status}`, entity: "leave_requests", entityId: decide.row.id, metadata: { comment } } });
     toast.success(`Leave ${decide.status}`);
     setDecide(null);
@@ -66,7 +92,10 @@ function LeavePage() {
   return (
     <>
       <PageHeader title="Leave" subtitle={`${pending.length} requests awaiting a decision`}
-        actions={<Button onClick={() => setTypeOpen(true)}><Plus className="mr-2 h-4 w-4" />Add leave type</Button>} />
+        actions={<div className="flex flex-wrap gap-2">
+          <Button variant="outline" asChild><Link to="/admin/menstrual-report"><BarChart3 className="mr-2 h-4 w-4" />ML usage report</Link></Button>
+          <Button variant="outline" onClick={() => setRecordOpen(true)}>Record leave</Button>
+          <Button onClick={() => setTypeOpen(true)}><Plus className="mr-2 h-4 w-4" />Add leave type</Button></div>} />
       <Panel>
         <Tabs defaultValue="pending">
           <TabsList className="mb-4">
@@ -115,6 +144,23 @@ function LeavePage() {
             <Field label="Name"><input name="name" className="field" required /></Field>
             <Field label="Annual quota (days)"><input name="quota" type="number" min="0" step="0.5" className="field" required /></Field>
             <Button type="submit" className="w-full" disabled={busy}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Add</Button>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={recordOpen} onOpenChange={setRecordOpen}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Record leave for an employee</DialogTitle><DialogDescription>HR / Super Admin only. For Menstrual Leave, an override reason lets you bypass the 21-day gap; it is saved in the audit log.</DialogDescription></DialogHeader>
+          <form onSubmit={recordLeave} className="space-y-3">
+            <Field label="Employee"><select name="employee" className="field" required>{emps.map((x: any) => <option key={x.id} value={x.id}>{x.full_name} ({x.employee_code})</option>)}</select></Field>
+            <Field label="Leave type"><select name="type" className="field" required>{types.map((t: any) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="From"><input name="from" type="date" className="field" required /></Field>
+              <Field label="To"><input name="to" type="date" className="field" /></Field>
+            </div>
+            <Field label="Reason"><input name="reason" className="field" required minLength={3} /></Field>
+            <Field label="21-day gap override reason (optional)"><textarea name="override" className="field min-h-16" placeholder="Only needed to bypass the 21-day gap" /></Field>
+            <Button type="submit" className="w-full" disabled={busy}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save</Button>
           </form>
         </DialogContent>
       </Dialog>
