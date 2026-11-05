@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -15,12 +15,7 @@ export const employeePhotosQuery = {
 import { cn } from "@/lib/utils";
 import { avatarTone, initials, type Employee } from "@/lib/data";
 
-export const UserContext = createContext<Employee | null>(null);
-export function useUser() {
-  const u = useContext(UserContext);
-  if (!u) throw new Error("useUser outside authenticated layout");
-  return u;
-}
+export { UserContext, useUser } from "./user-context";
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
