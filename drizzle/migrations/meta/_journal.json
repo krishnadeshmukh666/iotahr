@@ -57,6 +57,13 @@
       "when": 1793791056851,
       "tag": "0007_employee_gender_for_ml",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793850927956,
+      "tag": "0008_company_logo",
+      "breakpoints": true
     }
   ]
 }
