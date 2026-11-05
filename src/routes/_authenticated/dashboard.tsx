@@ -173,8 +173,8 @@ function Dashboard() {
           <div className="space-y-3">
             {balance.map((b) => (
               <div key={b.key}>
-                <div className="flex justify-between text-sm"><span>{b.name}</span><span className="font-semibold">{b.available}<span className="text-muted-foreground">/{b.total}</span></span></div>
-                <Progress value={(b.available / b.total) * 100} className="mt-1.5 h-1.5" />
+                <div className="flex justify-between text-sm"><span>{b.name}</span>{b.total === null ? <span className="text-sm font-medium text-muted-foreground">As earned</span> : <span className="font-semibold">{b.available}<span className="text-muted-foreground">/{b.total}</span></span>}</div>
+                {b.total !== null && <Progress value={((b.available ?? 0) / b.total) * 100} className="mt-1.5 h-1.5" />}
               </div>
             ))}
           </div>

@@ -4,7 +4,7 @@ export function leaveBalance(leaves: LeaveRequest[], empId: string) {
   return leaveTypes.map((t) => {
     const used = leaves.filter((l) => l.empId === empId && l.type === t.key && l.status === "Approved").reduce((s, l) => s + l.days, 0);
     const pending = leaves.filter((l) => l.empId === empId && l.type === t.key && l.status === "Pending").reduce((s, l) => s + l.days, 0);
-    return { ...t, used, pending, available: t.total - used };
+    return { ...t, used, pending, available: t.total === null ? null : t.total - used };
   });
 }
 
