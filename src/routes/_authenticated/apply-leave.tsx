@@ -35,7 +35,7 @@ function Page() {
     e.preventDefault();
     const er: Record<string, string> = {};
     if (form.to < form.from) er.to = "End date can't be before start date";
-    if (days > sel.available - sel.pending) er.type = `Only ${sel.available - sel.pending} day(s) of ${sel.name} available`;
+    if (sel.available !== null && days > sel.available - sel.pending) er.type = `Only ${sel.available - sel.pending} day(s) of ${sel.name} available`;
     if (form.type === ML_KEY) {
       const r = checkMenstrualLeave(leaves.filter((l) => l.empId === user.id), { from: form.from, to: form.halfDay ? form.from : form.to, days }, { eligible });
       if (r.error) er.type = r.nextEligible ? `${r.error} Next eligible date: ${fmtDate(r.nextEligible)}` : r.error;
@@ -61,7 +61,7 @@ function Page() {
         {balance.map((b) => (
           <div key={b.key} className="rounded-xl border bg-card p-4 shadow-card">
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{b.name}</p>
-            <p className="mt-1 font-display text-2xl font-semibold">{b.available}<span className="text-sm text-muted-foreground"> / {b.total}</span></p>
+            <p className="mt-1 font-display text-2xl font-semibold">{b.total === null ? <span className="text-lg font-medium text-muted-foreground">As earned</span> : <>{b.available}<span className="text-sm text-muted-foreground"> / {b.total}</span></>}</p>
             <p className="text-xs text-muted-foreground">{b.used} used{b.pending ? ` · ${b.pending} pending` : ""}</p>
           </div>
         ))}
@@ -73,6 +73,7 @@ function Page() {
               <select className="field" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{leaveTypes.filter((t) => t.key !== ML_KEY || eligible).map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</select>
             </Field>
             {form.type === ML_KEY && <p className="text-xs text-muted-foreground">1 day per calendar month, at least 21 days apart. No carry-forward or encashment. Shown to your manager as "Personal Leave".</p>}
+            {form.type === "CO" && <p className="text-xs text-muted-foreground">Comp Off is granted for each holiday or weekend day you worked, so there is no fixed annual count. HR confirms your available days before approval; it must be availed within 60 days of earning.</p>}
             <label className="flex items-center justify-between text-sm font-medium">Half day <Switch checked={form.halfDay} onCheckedChange={(v) => setForm({ ...form, halfDay: v })} /></label>
             <div className="grid grid-cols-2 gap-3">
               <Field label="From" error={errors.from}><input type="date" className="field" value={form.from} onChange={(e) => setForm({ ...form, from: e.target.value })} /></Field>
