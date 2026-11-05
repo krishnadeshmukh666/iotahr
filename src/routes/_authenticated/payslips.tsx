@@ -16,14 +16,16 @@ export const Route = createFileRoute("/_authenticated/payslips")({
 
 const months = Array.from({ length: 9 }, (_, i) => { const d = new Date(2026, 8 - i, 1); return d.toLocaleDateString("en-IN", { month: "long", year: "numeric" }); });
 
+const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
 function printSlip(emp: Employee, month: string) {
   const p = payslip(emp, month);
-  const rows = (l: [string, number][]) => l.map(([k, v]) => `<tr><td>${k}</td><td style="text-align:right">${inr(v)}</td></tr>`).join("");
+  const rows = (l: [string, number][]) => l.map(([k, v]) => `<tr><td>${esc(k)}</td><td style="text-align:right">${esc(inr(v))}</td></tr>`).join("");
   const w = window.open("", "_blank");
   if (!w) return toast.error("Allow pop-ups to download the PDF");
-  w.document.write(`<html><head><title>Payslip ${month} - ${emp.name}</title><style>body{font-family:Arial;padding:32px;color:#1e2a44}h1{margin:0}table{width:100%;border-collapse:collapse;margin-top:8px}td,th{border:1px solid #ccd;padding:6px 10px;font-size:13px}.g{display:grid;grid-template-columns:1fr 1fr;gap:24px}</style></head><body>
-  <h1>Iota Diagnostic Pvt. Ltd.</h1><p>Payslip for ${month}</p>
-  <p><b>${emp.name}</b> (${emp.id}) · ${emp.designation} · ${emp.department}</p>
+  w.document.write(`<html><head><title>Payslip ${esc(month)} - ${esc(emp.name)}</title><style>body{font-family:Arial;padding:32px;color:#1e2a44}h1{margin:0}table{width:100%;border-collapse:collapse;margin-top:8px}td,th{border:1px solid #ccd;padding:6px 10px;font-size:13px}.g{display:grid;grid-template-columns:1fr 1fr;gap:24px}</style></head><body>
+  <h1>Iota Diagnostic Pvt. Ltd.</h1><p>Payslip for ${esc(month)}</p>
+  <p><b>${esc(emp.name)}</b> (${esc(emp.id)}) · ${esc(emp.designation)} · ${esc(emp.department)}</p>
   <div class="g"><div><h3>Earnings</h3><table>${rows(p.earnings)}<tr><th>Gross</th><th style="text-align:right">${inr(p.gross)}</th></tr></table></div>
   <div><h3>Deductions</h3><table>${rows(p.deductions)}<tr><th>Total</th><th style="text-align:right">${inr(p.totalDeductions)}</th></tr></table></div></div>
   <h2>Net pay: ${inr(p.net)}</h2><p style="font-size:11px;color:#667">This is a system-generated payslip and does not require a signature.</p>
