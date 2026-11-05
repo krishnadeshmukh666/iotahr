@@ -187,6 +187,7 @@ export type Database = {
           location: string
           manager_id: string | null
           menstrual_leave_eligible: boolean
+          photo_data: string | null
           status: string
           user_id: string | null
         }
@@ -204,6 +205,7 @@ export type Database = {
           location?: string
           manager_id?: string | null
           menstrual_leave_eligible?: boolean
+          photo_data?: string | null
           status?: string
           user_id?: string | null
         }
@@ -221,6 +223,7 @@ export type Database = {
           location?: string
           manager_id?: string | null
           menstrual_leave_eligible?: boolean
+          photo_data?: string | null
           status?: string
           user_id?: string | null
         }
@@ -571,6 +574,13 @@ export type Database = {
     }
     Functions: {
       get_company_logo: { Args: never; Returns: string }
+      get_employee_photos: {
+        Args: never
+        Returns: {
+          email: string
+          photo_data: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -602,6 +612,7 @@ export type Database = {
           status: string
         }[]
       }
+      set_my_photo: { Args: { _photo: string }; Returns: undefined }
     }
     Enums: {
       app_role:

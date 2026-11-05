@@ -64,6 +64,13 @@
       "when": 1793850927956,
       "tag": "0008_company_logo",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793851115155,
+      "tag": "0009_employee_photos",
+      "breakpoints": true
     }
   ]
 }
