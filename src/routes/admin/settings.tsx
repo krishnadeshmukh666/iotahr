@@ -94,9 +94,49 @@ function SettingsPage() {
     refetchFactors();
   };
 
+  const setLogo = async (logo: string | null) => {
+    setBusy(true);
+    const { error } = await supabase.from("company_settings").update({ logo_data: logo } as any).eq("id", 1);
+    setBusy(false);
+    if (error) return toast.error("Could not update logo");
+    await logAuditEvent({ data: { action: logo ? "update_logo" : "remove_logo", entity: "company_settings" } });
+    toast.success(logo ? "Logo updated" : "Logo removed");
+    qc.invalidateQueries({ queryKey: ["company-logo"] });
+    qc.invalidateQueries({ queryKey: ["admin-settings"] });
+  };
+
+  const onLogoFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)) return toast.error("Use a PNG, JPG, WEBP or SVG image");
+    if (file.size > 280_000) return toast.error("Logo must be under 280 KB");
+    const reader = new FileReader();
+    reader.onload = () => setLogo(String(reader.result));
+    reader.readAsDataURL(file);
+  };
+
   return (
     <>
       <PageHeader title="Settings" subtitle="Super Admin only" />
+      <Panel className="mb-4" title="Company logo">
+        <div className="flex flex-wrap items-center gap-4">
+          {(settings as any)?.logo_data ? (
+            <img src={(settings as any).logo_data} alt="Company logo" className="h-16 w-16 rounded-xl border bg-card object-contain" />
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-primary font-display text-2xl font-bold text-primary-foreground">ι</div>
+          )}
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground">Shown in the sidebar and sign-in pages. Square PNG/JPG/WEBP/SVG, under 280 KB.</p>
+            <div className="flex gap-2">
+              <Button asChild size="sm" disabled={busy}>
+                <label className="cursor-pointer">Upload logo<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="hidden" onChange={onLogoFile} /></label>
+              </Button>
+              {(settings as any)?.logo_data && <Button size="sm" variant="outline" disabled={busy} onClick={() => setLogo(null)}>Remove</Button>}
+            </div>
+          </div>
+        </div>
+      </Panel>
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Company & working hours">
           {settings && (
