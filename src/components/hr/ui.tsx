@@ -1,4 +1,17 @@
 import { createContext, useContext, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+
+export const employeePhotosQuery = {
+  queryKey: ["employee-photos"],
+  queryFn: async () => {
+    const { data } = await supabase.rpc("get_employee_photos");
+    const map: Record<string, string> = {};
+    for (const r of (data as { email: string; photo_data: string }[] | null) ?? []) map[r.email] = r.photo_data;
+    return map;
+  },
+  staleTime: 5 * 60_000,
+};
 import { cn } from "@/lib/utils";
 import { avatarTone, initials, type Employee } from "@/lib/data";
 
@@ -45,10 +58,13 @@ export function StatusBadge({ status }: { status: string }) {
   return <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap", tones[status] ?? "bg-muted text-muted-foreground")}>{status}</span>;
 }
 
-export function Avatar({ emp, size = "md" }: { emp: Pick<Employee, "id" | "name">; size?: "sm" | "md" | "lg" }) {
+export function Avatar({ emp, size = "md" }: { emp: Pick<Employee, "id" | "name"> & { email?: string }; size?: "sm" | "md" | "lg" }) {
+  const { data: photos } = useQuery(employeePhotosQuery);
+  const photo = emp.email ? photos?.[emp.email.toLowerCase()] : undefined;
   const s = size === "sm" ? "h-8 w-8 text-xs" : size === "lg" ? "h-16 w-16 text-xl" : "h-10 w-10 text-sm";
   const tone = avatarTone(emp.id);
   const bg: Record<string, string> = { "chart-1": "bg-chart-1", "chart-2": "bg-chart-2", "chart-3": "bg-chart-3", "chart-4": "bg-chart-4", "chart-5": "bg-chart-5" };
+  if (photo) return <img src={photo} alt={emp.name} className={cn("shrink-0 rounded-full object-cover", s)} />;
   return <div className={cn("flex shrink-0 items-center justify-center rounded-full font-semibold text-primary-foreground", s, bg[tone])}>{initials(emp.name.replace("Dr. ", ""))}</div>;
 }
 
