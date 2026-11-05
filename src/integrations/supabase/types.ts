@@ -149,6 +149,7 @@ export type Database = {
         Row: {
           company_name: string
           id: number
+          logo_data: string | null
           timezone: string
           work_end: string
           work_start: string
@@ -156,6 +157,7 @@ export type Database = {
         Insert: {
           company_name?: string
           id?: number
+          logo_data?: string | null
           timezone?: string
           work_end?: string
           work_start?: string
@@ -163,6 +165,7 @@ export type Database = {
         Update: {
           company_name?: string
           id?: number
+          logo_data?: string | null
           timezone?: string
           work_end?: string
           work_start?: string
@@ -567,6 +570,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_company_logo: { Args: never; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
