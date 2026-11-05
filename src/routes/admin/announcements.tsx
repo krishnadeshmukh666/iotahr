@@ -61,9 +61,12 @@ function AnnouncementsPage() {
   };
 
   const downloadPolicy = async (p: any) => {
-    const { data, error } = await supabase.storage.from("policies").createSignedUrl(p.file_path, 300);
-    if (error || !data?.signedUrl) return toast.error("Could not create a download link");
-    window.open(data.signedUrl, "_blank");
+    // Download with a live permission check instead of issuing a reusable signed link.
+    const { data, error } = await supabase.storage.from("policies").download(p.file_path);
+    if (error || !data) return toast.error("Could not download this file");
+    const url = URL.createObjectURL(data);
+    window.open(url, "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   };
 
   const confirmRemove = async () => {

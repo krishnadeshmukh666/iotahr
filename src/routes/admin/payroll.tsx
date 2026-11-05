@@ -100,10 +100,10 @@ function PayrollPage() {
 
   const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   const downloadSlip = async (slip: any) => {
-    // Payslip PDFs live in the private bucket; generate a short-lived signed URL.
+    // Payslip PDFs live in the private bucket; download with a live permission check (no reusable link).
     if (slip.pdf_path) {
-      const { data, error } = await supabase.storage.from("payslips").createSignedUrl(slip.pdf_path, 300);
-      if (!error && data?.signedUrl) { window.open(data.signedUrl, "_blank"); return; }
+      const { data, error } = await supabase.storage.from("payslips").download(slip.pdf_path);
+      if (!error && data) { const url = URL.createObjectURL(data); window.open(url, "_blank"); setTimeout(() => URL.revokeObjectURL(url), 60000); return; }
     }
     // Fallback: printable payslip (use the browser's Save as PDF).
     const w = window.open("", "_blank");
