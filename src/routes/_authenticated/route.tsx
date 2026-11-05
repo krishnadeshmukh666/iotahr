@@ -40,6 +40,7 @@ function Layout() {
                   <Bell className="h-5 w-5" />
                   {unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">{unread}</span>}
                 </Link>
+                <input ref={photoInput} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={onPhoto} />
                 <DropdownMenu>
                   <DropdownMenuTrigger className="flex items-center gap-2 rounded-full p-1 pr-3 transition hover:bg-muted">
                     <Avatar emp={user} size="sm" />
@@ -54,6 +55,7 @@ function Layout() {
                       <p className="text-xs font-normal text-muted-foreground">{user.id} · {user.designation}</p>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
+                    <DropdownMenuItem onSelect={(e) => { e.preventDefault(); photoInput.current?.click(); }}><Camera className="mr-2 h-4 w-4" />Change profile photo</DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigate({ to: "/org-tree" })}><UserIcon className="mr-2 h-4 w-4" />My place in org</DropdownMenuItem>
                     <DropdownMenuItem onClick={async () => { await logout(); toast.success("Signed out"); navigate({ to: "/", replace: true }); }}>
                       <LogOut className="mr-2 h-4 w-4" />Sign out
