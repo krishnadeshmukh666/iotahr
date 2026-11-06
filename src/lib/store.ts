@@ -74,6 +74,8 @@ export async function loadSessionUser(): Promise<Employee | null> {
     supabase.from("employees").select("*").eq("user_id", user.id).maybeSingle(),
   ]);
   const roles = (roleRows ?? []).map((r) => r.role as string);
+  // Deactivated employees (no readable active row and no staff role) lose access immediately.
+  if (!emp && roles.length === 0) { await supabase.auth.signOut(); return null; }
   const role: Employee["role"] = roles.includes("super_admin") ? "Admin" : roles.includes("hr_admin") ? "HR" : "Employee";
   const email = (user.email ?? "").toLowerCase();
   const mock = employees.find((e) => e.email.toLowerCase() === email);
