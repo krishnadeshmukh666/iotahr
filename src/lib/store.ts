@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  employees, seedLeaves, seedRegularizations, seedTickets, seedReimbursements,
-  seedAssets, seedNotifications, type Employee, type LeaveRequest, type Regularization, type Ticket,
+  employees, seedLeaves, seedNotifications, type Employee, type LeaveRequest, type Regularization, type Ticket,
   type Reimbursement, type Asset, type Notice, type Separation,
 } from "./data";
 
@@ -127,7 +126,9 @@ export async function loadSessionUser(): Promise<Employee | null> {
   const role: Employee["role"] = roles.includes("super_admin") ? "Admin" : roles.includes("hr_admin") ? "HR" : "Employee";
   const email = (user.email ?? "").toLowerCase();
   const mock = employees.find((e) => e.email.toLowerCase() === email);
-  if (mock) return { ...mock, role, mlEligible: emp?.menstrual_leave_eligible ?? mock.mlEligible };
+  sessionUid = user.id;
+  if (mock) { sessionEmpId = mock.id; return { ...mock, role, mlEligible: emp?.menstrual_leave_eligible ?? mock.mlEligible }; }
+  sessionEmpId = emp?.employee_code ?? user.id.slice(0, 8);
   return {
     id: emp?.employee_code ?? user.id.slice(0, 8), name: emp?.full_name ?? email, email, role,
     designation: emp?.designation ?? "", department: emp?.department ?? "", managerId: null, phone: "",
