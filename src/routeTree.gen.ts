@@ -39,8 +39,12 @@ import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
 import { Route as AdminLeaveRouteImport } from './routes/admin/leave'
 import { Route as AdminMenstrualReportRouteImport } from './routes/admin/menstrual-report'
 import { Route as AdminPayrollRouteImport } from './routes/admin/payroll'
+import { Route as AdminRegularizationsRouteImport } from './routes/admin/regularizations'
+import { Route as AdminReimbursementsRouteImport } from './routes/admin/reimbursements'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
+import { Route as AdminSeparationsRouteImport } from './routes/admin/separations'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminTicketsRouteImport } from './routes/admin/tickets'
 import { Route as AdminForgotPasswordRouteImport } from './routes/admin_/forgot-password'
 import { Route as AdminLoginRouteImport } from './routes/admin_/login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin_/reset-password'
@@ -198,14 +202,34 @@ const AdminPayrollRoute = AdminPayrollRouteImport.update({
   path: '/payroll',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminRegularizationsRoute = AdminRegularizationsRouteImport.update({
+  id: '/regularizations',
+  path: '/regularizations',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminReimbursementsRoute = AdminReimbursementsRouteImport.update({
+  id: '/reimbursements',
+  path: '/reimbursements',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
   id: '/requests',
   path: '/requests',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminSeparationsRoute = AdminSeparationsRouteImport.update({
+  id: '/separations',
+  path: '/separations',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminTicketsRoute = AdminTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminForgotPasswordRoute = AdminForgotPasswordRouteImport.update({
@@ -253,8 +277,12 @@ export interface FileRoutesByFullPath {
   '/admin/leave': typeof AdminLeaveRoute
   '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
+  '/admin/regularizations': typeof AdminRegularizationsRoute
+  '/admin/reimbursements': typeof AdminReimbursementsRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tickets': typeof AdminTicketsRoute
   '/admin/forgot-password': typeof AdminForgotPasswordRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
@@ -288,8 +316,12 @@ export interface FileRoutesByTo {
   '/admin/leave': typeof AdminLeaveRoute
   '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
+  '/admin/regularizations': typeof AdminRegularizationsRoute
+  '/admin/reimbursements': typeof AdminReimbursementsRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tickets': typeof AdminTicketsRoute
   '/admin/forgot-password': typeof AdminForgotPasswordRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
@@ -326,8 +358,12 @@ export interface FileRoutesById {
   '/admin/leave': typeof AdminLeaveRoute
   '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
+  '/admin/regularizations': typeof AdminRegularizationsRoute
+  '/admin/reimbursements': typeof AdminReimbursementsRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tickets': typeof AdminTicketsRoute
   '/admin_/forgot-password': typeof AdminForgotPasswordRoute
   '/admin_/login': typeof AdminLoginRoute
   '/admin_/reset-password': typeof AdminResetPasswordRoute
@@ -364,8 +400,12 @@ export interface FileRouteTypes {
     | '/admin/leave'
     | '/admin/menstrual-report'
     | '/admin/payroll'
+    | '/admin/regularizations'
+    | '/admin/reimbursements'
     | '/admin/requests'
+    | '/admin/separations'
     | '/admin/settings'
+    | '/admin/tickets'
     | '/admin/forgot-password'
     | '/admin/login'
     | '/admin/reset-password'
@@ -399,8 +439,12 @@ export interface FileRouteTypes {
     | '/admin/leave'
     | '/admin/menstrual-report'
     | '/admin/payroll'
+    | '/admin/regularizations'
+    | '/admin/reimbursements'
     | '/admin/requests'
+    | '/admin/separations'
     | '/admin/settings'
+    | '/admin/tickets'
     | '/admin/forgot-password'
     | '/admin/login'
     | '/admin/reset-password'
@@ -436,8 +480,12 @@ export interface FileRouteTypes {
     | '/admin/leave'
     | '/admin/menstrual-report'
     | '/admin/payroll'
+    | '/admin/regularizations'
+    | '/admin/reimbursements'
     | '/admin/requests'
+    | '/admin/separations'
     | '/admin/settings'
+    | '/admin/tickets'
     | '/admin_/forgot-password'
     | '/admin_/login'
     | '/admin_/reset-password'
@@ -665,6 +713,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPayrollRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/regularizations': {
+      id: '/admin/regularizations'
+      path: '/regularizations'
+      fullPath: '/admin/regularizations'
+      preLoaderRoute: typeof AdminRegularizationsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/reimbursements': {
+      id: '/admin/reimbursements'
+      path: '/reimbursements'
+      fullPath: '/admin/reimbursements'
+      preLoaderRoute: typeof AdminReimbursementsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/requests': {
       id: '/admin/requests'
       path: '/requests'
@@ -672,11 +734,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRequestsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/separations': {
+      id: '/admin/separations'
+      path: '/separations'
+      fullPath: '/admin/separations'
+      preLoaderRoute: typeof AdminSeparationsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/settings': {
       id: '/admin/settings'
       path: '/settings'
       fullPath: '/admin/settings'
       preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/tickets': {
+      id: '/admin/tickets'
+      path: '/tickets'
+      fullPath: '/admin/tickets'
+      preLoaderRoute: typeof AdminTicketsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin_/forgot-password': {
@@ -758,8 +834,12 @@ interface AdminRouteRouteChildren {
   AdminLeaveRoute: typeof AdminLeaveRoute
   AdminMenstrualReportRoute: typeof AdminMenstrualReportRoute
   AdminPayrollRoute: typeof AdminPayrollRoute
+  AdminRegularizationsRoute: typeof AdminRegularizationsRoute
+  AdminReimbursementsRoute: typeof AdminReimbursementsRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
+  AdminSeparationsRoute: typeof AdminSeparationsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminTicketsRoute: typeof AdminTicketsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -771,8 +851,12 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminLeaveRoute: AdminLeaveRoute,
   AdminMenstrualReportRoute: AdminMenstrualReportRoute,
   AdminPayrollRoute: AdminPayrollRoute,
+  AdminRegularizationsRoute: AdminRegularizationsRoute,
+  AdminReimbursementsRoute: AdminReimbursementsRoute,
   AdminRequestsRoute: AdminRequestsRoute,
+  AdminSeparationsRoute: AdminSeparationsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminTicketsRoute: AdminTicketsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
