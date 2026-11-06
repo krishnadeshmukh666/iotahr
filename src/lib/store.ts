@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  employees, seedLeaves, seedRegularizations, seedTickets, seedReimbursements,
-  seedAssets, seedNotifications, type Employee, type LeaveRequest, type Regularization, type Ticket,
+  employees, seedLeaves, seedNotifications, type Employee, type LeaveRequest, type Regularization, type Ticket,
   type Reimbursement, type Asset, type Notice, type Separation,
 } from "./data";
 
@@ -39,14 +38,62 @@ export function useStored<T>(key: string, fallback: T) {
   return [val, set] as const;
 }
 
+// ---- Database-backed lists (shared with the admin console via the hr_items table) ----
+export type DbKind = "regs" | "tickets" | "reimb" | "assets" | "separations" | "applications" | "jobs" | "holidays";
+type Row = { _rid?: string; [k: string]: any };
+const dbCache = new Map<DbKind, Row[]>();
+const dbListeners = new Map<DbKind, Set<() => void>>();
+let sessionEmpId: string | null = null;
+let sessionUid: string | null = null;
+const notify = (k: DbKind) => dbListeners.get(k)?.forEach((l) => l());
+
+async function fetchKind(kind: DbKind) {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data } = await supabase.from("hr_items").select("id, user_id, data").eq("kind", kind).order("created_at", { ascending: false });
+  dbCache.set(kind, (data ?? []).map((r: any) => ({
+    ...r.data, _rid: r.id,
+    ...(r.user_id && r.user_id === sessionUid && "empId" in (r.data ?? {}) ? { empId: sessionEmpId } : {}),
+  })));
+  notify(kind);
+}
+
+export function useDbItems<T>(kind: DbKind, fallback: T[] = []) {
+  const [val, setVal] = useState<T[]>((dbCache.get(kind) as T[]) ?? []);
+  useEffect(() => {
+    const l = () => setVal(dbCache.get(kind) as T[]);
+    if (!dbListeners.has(kind)) dbListeners.set(kind, new Set());
+    dbListeners.get(kind)!.add(l);
+    fetchKind(kind);
+    return () => { dbListeners.get(kind)!.delete(l); };
+  }, [kind]);
+  const set = useCallback(async (next: T[] | ((p: T[]) => T[])) => {
+    const cur = (dbCache.get(kind) ?? []) as Row[];
+    const out = (typeof next === "function" ? (next as (p: T[]) => T[])(cur as T[]) : next) as Row[];
+    dbCache.set(kind, out); notify(kind);
+    const { supabase } = await import("@/integrations/supabase/client");
+    const byRid = new Map(cur.filter((r) => r._rid).map((r) => [r._rid!, r]));
+    const strip = ({ _rid, ...rest }: Row) => rest;
+    const ops: PromiseLike<{ error: unknown }>[] = [];
+    for (const r of out) {
+      if (!r._rid) ops.push(supabase.from("hr_items").insert({ kind, data: strip(r) }));
+      else if (JSON.stringify(byRid.get(r._rid)) !== JSON.stringify(r)) ops.push(supabase.from("hr_items").update({ data: strip(r) }).eq("id", r._rid));
+    }
+    const res = await Promise.all(ops);
+    if (res.some((x) => x.error)) { const { toast } = await import("sonner"); toast.error("Could not save. Please try again."); }
+    fetchKind(kind);
+  }, [kind]);
+  const shown = val.length === 0 && fallback.length && (kind === "jobs" || kind === "holidays") ? fallback : val;
+  return [shown, set] as const;
+}
+
 export const useLeaves = () => useStored<LeaveRequest[]>("leaves", seedLeaves);
-export const useRegs = () => useStored<Regularization[]>("regs", seedRegularizations);
-export const useTickets = () => useStored<Ticket[]>("tickets", seedTickets);
-export const useReimb = () => useStored<Reimbursement[]>("reimb", seedReimbursements);
-export const useAssets = () => useStored<Asset[]>("assets", seedAssets);
+export const useRegs = () => useDbItems<Regularization>("regs");
+export const useTickets = () => useDbItems<Ticket>("tickets");
+export const useReimb = () => useDbItems<Reimbursement>("reimb");
+export const useAssets = () => useDbItems<Asset>("assets");
 export const useNotices = () => useStored<Notice[]>("notices", seedNotifications);
-export const useSeparations = () => useStored<Separation[]>("separations", []);
-export const useApplications = () => useStored<{ jobId: string; empId: string; note: string; at: string }[]>("applications", []);
+export const useSeparations = () => useDbItems<Separation>("separations");
+export const useApplications = () => useDbItems<{ jobId: string; empId: string; note: string; at: string }>("applications");
 
 export interface Punch { date: string; inAt: number | null; outAt: number | null; }
 export const usePunch = (empId: string) => useStored<Punch[]>("punch:" + empId, []);
@@ -79,7 +126,9 @@ export async function loadSessionUser(): Promise<Employee | null> {
   const role: Employee["role"] = roles.includes("super_admin") ? "Admin" : roles.includes("hr_admin") ? "HR" : "Employee";
   const email = (user.email ?? "").toLowerCase();
   const mock = employees.find((e) => e.email.toLowerCase() === email);
-  if (mock) return { ...mock, role, mlEligible: emp?.menstrual_leave_eligible ?? mock.mlEligible };
+  sessionUid = user.id;
+  if (mock) { sessionEmpId = mock.id; return { ...mock, role, mlEligible: emp?.menstrual_leave_eligible ?? mock.mlEligible }; }
+  sessionEmpId = emp?.employee_code ?? user.id.slice(0, 8);
   return {
     id: emp?.employee_code ?? user.id.slice(0, 8), name: emp?.full_name ?? email, email, role,
     designation: emp?.designation ?? "", department: emp?.department ?? "", managerId: null, phone: "",

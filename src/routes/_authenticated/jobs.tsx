@@ -5,9 +5,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Empty, Field, PageHeader, useUser } from "@/components/hr/ui";
-import { departments, jobs, type Job } from "@/lib/data";
+import { departments, jobs as defaultJobs, type Job } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
-import { useApplications } from "@/lib/store";
+import { useApplications, useDbItems } from "@/lib/store";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_authenticated/jobs")({
@@ -18,6 +18,8 @@ export const Route = createFileRoute("/_authenticated/jobs")({
 function Page() {
   const user = useUser();
   const [apps, setApps] = useApplications();
+  const [allJobs] = useDbItems<Job>("jobs", defaultJobs);
+  const jobs = allJobs.filter((j: any) => j.status !== "Closed");
   const [q, setQ] = useState("");
   const [dept, setDept] = useState("All");
   const [sel, setSel] = useState<Job | null>(null);

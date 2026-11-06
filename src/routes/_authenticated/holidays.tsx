@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { DataTable, Empty, PageHeader, Panel, StatusBadge } from "@/components/hr/ui";
-import { holidays, toISO } from "@/lib/data";
+import { holidays as defaultHolidays, toISO, type Holiday } from "@/lib/data";
+import { useDbItems } from "@/lib/store";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
@@ -13,6 +14,8 @@ export const Route = createFileRoute("/_authenticated/holidays")({
 });
 
 function Page() {
+  const [raw] = useDbItems<Holiday>("holidays", defaultHolidays);
+  const holidays = [...raw].sort((a, b) => a.date.localeCompare(b.date));
   const [q, setQ] = useState("");
   const [type, setType] = useState("All");
   const today = toISO(new Date());

@@ -255,6 +255,47 @@ export type Database = {
         }
         Relationships: []
       }
+      hr_items: {
+        Row: {
+          created_at: string
+          data: Json
+          employee_id: string | null
+          id: string
+          kind: string
+          status: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          employee_id?: string | null
+          id?: string
+          kind: string
+          status?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          employee_id?: string | null
+          id?: string
+          kind?: string
+          status?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hr_items_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       hr_requests: {
         Row: {
           created_at: string
