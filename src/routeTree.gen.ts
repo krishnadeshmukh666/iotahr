@@ -33,14 +33,18 @@ import { Route as AuthenticatedSeparationRouteImport } from './routes/_authentic
 import { Route as AuthenticatedTicketsRouteImport } from './routes/_authenticated/tickets'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin/announcements'
+import { Route as AdminAssetsRouteImport } from './routes/admin/assets'
 import { Route as AdminAttendanceRouteImport } from './routes/admin/attendance'
 import { Route as AdminAuditRouteImport } from './routes/admin/audit'
 import { Route as AdminEmployeesRouteImport } from './routes/admin/employees'
+import { Route as AdminHolidaysRouteImport } from './routes/admin/holidays'
+import { Route as AdminJobsRouteImport } from './routes/admin/jobs'
 import { Route as AdminLeaveRouteImport } from './routes/admin/leave'
 import { Route as AdminMenstrualReportRouteImport } from './routes/admin/menstrual-report'
 import { Route as AdminPayrollRouteImport } from './routes/admin/payroll'
 import { Route as AdminRegularizationsRouteImport } from './routes/admin/regularizations'
 import { Route as AdminReimbursementsRouteImport } from './routes/admin/reimbursements'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminSeparationsRouteImport } from './routes/admin/separations'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
@@ -172,6 +176,11 @@ const AdminAnnouncementsRoute = AdminAnnouncementsRouteImport.update({
   path: '/announcements',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminAssetsRoute = AdminAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminAttendanceRoute = AdminAttendanceRouteImport.update({
   id: '/attendance',
   path: '/attendance',
@@ -185,6 +194,16 @@ const AdminAuditRoute = AdminAuditRouteImport.update({
 const AdminEmployeesRoute = AdminEmployeesRouteImport.update({
   id: '/employees',
   path: '/employees',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminHolidaysRoute = AdminHolidaysRouteImport.update({
+  id: '/holidays',
+  path: '/holidays',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminJobsRoute = AdminJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminLeaveRoute = AdminLeaveRouteImport.update({
@@ -210,6 +229,11 @@ const AdminRegularizationsRoute = AdminRegularizationsRouteImport.update({
 const AdminReimbursementsRoute = AdminReimbursementsRouteImport.update({
   id: '/reimbursements',
   path: '/reimbursements',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
@@ -271,14 +295,18 @@ export interface FileRoutesByFullPath {
   '/separation': typeof AuthenticatedSeparationRoute
   '/tickets': typeof AuthenticatedTicketsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/assets': typeof AdminAssetsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
   '/admin/audit': typeof AdminAuditRoute
   '/admin/employees': typeof AdminEmployeesRoute
+  '/admin/holidays': typeof AdminHolidaysRoute
+  '/admin/jobs': typeof AdminJobsRoute
   '/admin/leave': typeof AdminLeaveRoute
   '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/regularizations': typeof AdminRegularizationsRoute
   '/admin/reimbursements': typeof AdminReimbursementsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -310,14 +338,18 @@ export interface FileRoutesByTo {
   '/separation': typeof AuthenticatedSeparationRoute
   '/tickets': typeof AuthenticatedTicketsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/assets': typeof AdminAssetsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
   '/admin/audit': typeof AdminAuditRoute
   '/admin/employees': typeof AdminEmployeesRoute
+  '/admin/holidays': typeof AdminHolidaysRoute
+  '/admin/jobs': typeof AdminJobsRoute
   '/admin/leave': typeof AdminLeaveRoute
   '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/regularizations': typeof AdminRegularizationsRoute
   '/admin/reimbursements': typeof AdminReimbursementsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -352,14 +384,18 @@ export interface FileRoutesById {
   '/_authenticated/separation': typeof AuthenticatedSeparationRoute
   '/_authenticated/tickets': typeof AuthenticatedTicketsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/assets': typeof AdminAssetsRoute
   '/admin/attendance': typeof AdminAttendanceRoute
   '/admin/audit': typeof AdminAuditRoute
   '/admin/employees': typeof AdminEmployeesRoute
+  '/admin/holidays': typeof AdminHolidaysRoute
+  '/admin/jobs': typeof AdminJobsRoute
   '/admin/leave': typeof AdminLeaveRoute
   '/admin/menstrual-report': typeof AdminMenstrualReportRoute
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/regularizations': typeof AdminRegularizationsRoute
   '/admin/reimbursements': typeof AdminReimbursementsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -394,14 +430,18 @@ export interface FileRouteTypes {
     | '/separation'
     | '/tickets'
     | '/admin/announcements'
+    | '/admin/assets'
     | '/admin/attendance'
     | '/admin/audit'
     | '/admin/employees'
+    | '/admin/holidays'
+    | '/admin/jobs'
     | '/admin/leave'
     | '/admin/menstrual-report'
     | '/admin/payroll'
     | '/admin/regularizations'
     | '/admin/reimbursements'
+    | '/admin/reports'
     | '/admin/requests'
     | '/admin/separations'
     | '/admin/settings'
@@ -433,14 +473,18 @@ export interface FileRouteTypes {
     | '/separation'
     | '/tickets'
     | '/admin/announcements'
+    | '/admin/assets'
     | '/admin/attendance'
     | '/admin/audit'
     | '/admin/employees'
+    | '/admin/holidays'
+    | '/admin/jobs'
     | '/admin/leave'
     | '/admin/menstrual-report'
     | '/admin/payroll'
     | '/admin/regularizations'
     | '/admin/reimbursements'
+    | '/admin/reports'
     | '/admin/requests'
     | '/admin/separations'
     | '/admin/settings'
@@ -474,14 +518,18 @@ export interface FileRouteTypes {
     | '/_authenticated/separation'
     | '/_authenticated/tickets'
     | '/admin/announcements'
+    | '/admin/assets'
     | '/admin/attendance'
     | '/admin/audit'
     | '/admin/employees'
+    | '/admin/holidays'
+    | '/admin/jobs'
     | '/admin/leave'
     | '/admin/menstrual-report'
     | '/admin/payroll'
     | '/admin/regularizations'
     | '/admin/reimbursements'
+    | '/admin/reports'
     | '/admin/requests'
     | '/admin/separations'
     | '/admin/settings'
@@ -671,6 +719,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAnnouncementsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/assets': {
+      id: '/admin/assets'
+      path: '/assets'
+      fullPath: '/admin/assets'
+      preLoaderRoute: typeof AdminAssetsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/attendance': {
       id: '/admin/attendance'
       path: '/attendance'
@@ -690,6 +745,20 @@ declare module '@tanstack/react-router' {
       path: '/employees'
       fullPath: '/admin/employees'
       preLoaderRoute: typeof AdminEmployeesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/holidays': {
+      id: '/admin/holidays'
+      path: '/holidays'
+      fullPath: '/admin/holidays'
+      preLoaderRoute: typeof AdminHolidaysRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/jobs': {
+      id: '/admin/jobs'
+      path: '/jobs'
+      fullPath: '/admin/jobs'
+      preLoaderRoute: typeof AdminJobsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/leave': {
@@ -725,6 +794,13 @@ declare module '@tanstack/react-router' {
       path: '/reimbursements'
       fullPath: '/admin/reimbursements'
       preLoaderRoute: typeof AdminReimbursementsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/requests': {
@@ -828,14 +904,18 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface AdminRouteRouteChildren {
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
+  AdminAssetsRoute: typeof AdminAssetsRoute
   AdminAttendanceRoute: typeof AdminAttendanceRoute
   AdminAuditRoute: typeof AdminAuditRoute
   AdminEmployeesRoute: typeof AdminEmployeesRoute
+  AdminHolidaysRoute: typeof AdminHolidaysRoute
+  AdminJobsRoute: typeof AdminJobsRoute
   AdminLeaveRoute: typeof AdminLeaveRoute
   AdminMenstrualReportRoute: typeof AdminMenstrualReportRoute
   AdminPayrollRoute: typeof AdminPayrollRoute
   AdminRegularizationsRoute: typeof AdminRegularizationsRoute
   AdminReimbursementsRoute: typeof AdminReimbursementsRoute
+  AdminReportsRoute: typeof AdminReportsRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSeparationsRoute: typeof AdminSeparationsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
@@ -845,14 +925,18 @@ interface AdminRouteRouteChildren {
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
+  AdminAssetsRoute: AdminAssetsRoute,
   AdminAttendanceRoute: AdminAttendanceRoute,
   AdminAuditRoute: AdminAuditRoute,
   AdminEmployeesRoute: AdminEmployeesRoute,
+  AdminHolidaysRoute: AdminHolidaysRoute,
+  AdminJobsRoute: AdminJobsRoute,
   AdminLeaveRoute: AdminLeaveRoute,
   AdminMenstrualReportRoute: AdminMenstrualReportRoute,
   AdminPayrollRoute: AdminPayrollRoute,
   AdminRegularizationsRoute: AdminRegularizationsRoute,
   AdminReimbursementsRoute: AdminReimbursementsRoute,
+  AdminReportsRoute: AdminReportsRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminSeparationsRoute: AdminSeparationsRoute,
   AdminSettingsRoute: AdminSettingsRoute,

@@ -184,3 +184,4 @@ export function payslip(emp: Employee, month: string) {
   const totalE = earnings.reduce((s, [, v]) => s + v, 0), totalD = deductions.reduce((s, [, v]) => s + v, 0);
   return { month, earnings, deductions, gross: totalE, totalDeductions: totalD, net: totalE - totalD };
 }
+export type Holiday = (typeof holidays)[number];
