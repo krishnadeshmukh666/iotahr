@@ -44,6 +44,7 @@ import { Route as AdminMenstrualReportRouteImport } from './routes/admin/menstru
 import { Route as AdminPayrollRouteImport } from './routes/admin/payroll'
 import { Route as AdminRegularizationsRouteImport } from './routes/admin/regularizations'
 import { Route as AdminReimbursementsRouteImport } from './routes/admin/reimbursements'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminSeparationsRouteImport } from './routes/admin/separations'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
@@ -230,6 +231,11 @@ const AdminReimbursementsRoute = AdminReimbursementsRouteImport.update({
   path: '/reimbursements',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
   id: '/requests',
   path: '/requests',
@@ -300,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/regularizations': typeof AdminRegularizationsRoute
   '/admin/reimbursements': typeof AdminReimbursementsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -342,6 +349,7 @@ export interface FileRoutesByTo {
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/regularizations': typeof AdminRegularizationsRoute
   '/admin/reimbursements': typeof AdminReimbursementsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -387,6 +395,7 @@ export interface FileRoutesById {
   '/admin/payroll': typeof AdminPayrollRoute
   '/admin/regularizations': typeof AdminRegularizationsRoute
   '/admin/reimbursements': typeof AdminReimbursementsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/separations': typeof AdminSeparationsRoute
   '/admin/settings': typeof AdminSettingsRoute
@@ -432,6 +441,7 @@ export interface FileRouteTypes {
     | '/admin/payroll'
     | '/admin/regularizations'
     | '/admin/reimbursements'
+    | '/admin/reports'
     | '/admin/requests'
     | '/admin/separations'
     | '/admin/settings'
@@ -474,6 +484,7 @@ export interface FileRouteTypes {
     | '/admin/payroll'
     | '/admin/regularizations'
     | '/admin/reimbursements'
+    | '/admin/reports'
     | '/admin/requests'
     | '/admin/separations'
     | '/admin/settings'
@@ -518,6 +529,7 @@ export interface FileRouteTypes {
     | '/admin/payroll'
     | '/admin/regularizations'
     | '/admin/reimbursements'
+    | '/admin/reports'
     | '/admin/requests'
     | '/admin/separations'
     | '/admin/settings'
@@ -784,6 +796,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReimbursementsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/requests': {
       id: '/admin/requests'
       path: '/requests'
@@ -896,6 +915,7 @@ interface AdminRouteRouteChildren {
   AdminPayrollRoute: typeof AdminPayrollRoute
   AdminRegularizationsRoute: typeof AdminRegularizationsRoute
   AdminReimbursementsRoute: typeof AdminReimbursementsRoute
+  AdminReportsRoute: typeof AdminReportsRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSeparationsRoute: typeof AdminSeparationsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
@@ -916,6 +936,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminPayrollRoute: AdminPayrollRoute,
   AdminRegularizationsRoute: AdminRegularizationsRoute,
   AdminReimbursementsRoute: AdminReimbursementsRoute,
+  AdminReportsRoute: AdminReportsRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminSeparationsRoute: AdminSeparationsRoute,
   AdminSettingsRoute: AdminSettingsRoute,

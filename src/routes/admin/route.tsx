@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard, Users, Clock, CalendarDays, Wallet, LifeBuoy, Megaphone, Settings, ScrollText,
-  LogOut, ShieldX, ShieldCheck,
+  LogOut, ShieldX, ShieldCheck, Receipt, Ticket, Laptop, DoorOpen, ClockAlert, Briefcase, PartyPopper, BarChart3,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
@@ -33,6 +33,14 @@ const items: Item[] = [
   { title: "Leave", url: "/admin/leave", icon: CalendarDays, roles: ALL },
   { title: "ML Usage Report", url: "/admin/menstrual-report", icon: CalendarDays, roles: ["super_admin", "hr_admin"] },
   { title: "Payroll", url: "/admin/payroll", icon: Wallet, roles: ["super_admin", "payroll_admin"] },
+  { title: "Regularization", url: "/admin/regularizations", icon: ClockAlert, roles: ["super_admin", "hr_admin"] },
+  { title: "Reimbursements", url: "/admin/reimbursements", icon: Receipt, roles: ["super_admin", "hr_admin"] },
+  { title: "Tickets", url: "/admin/tickets", icon: Ticket, roles: ["super_admin", "hr_admin"] },
+  { title: "Assets", url: "/admin/assets", icon: Laptop, roles: ["super_admin", "hr_admin"] },
+  { title: "Separations", url: "/admin/separations", icon: DoorOpen, roles: ["super_admin", "hr_admin"] },
+  { title: "Holidays", url: "/admin/holidays", icon: PartyPopper, roles: ["super_admin", "hr_admin"] },
+  { title: "Job Openings", url: "/admin/jobs", icon: Briefcase, roles: ["super_admin", "hr_admin"] },
+  { title: "Reports", url: "/admin/reports", icon: BarChart3, roles: ["super_admin", "hr_admin"] },
   { title: "HR Requests", url: "/admin/requests", icon: LifeBuoy, roles: ["super_admin", "hr_admin"] },
   { title: "Announcements", url: "/admin/announcements", icon: Megaphone, roles: ["super_admin", "hr_admin"] },
   { title: "Settings", url: "/admin/settings", icon: Settings, roles: ["super_admin"] },

@@ -51,7 +51,7 @@ function ReportsPage() {
   const pending = (k: string, s = "Pending") => data.items.filter((i) => i.kind === k && i.status === s).length;
   return (
     <>
-      <PageHeader title="Reports" subtitle="Live company figures" actions={<Button variant="outline" onClick={() => downloadCSV("employees.csv", data.emps.map((e) => ({ code: e.employee_code, name: e.full_name, department: e.department, designation: e.designation, status: e.status })))}><Download className="mr-2 h-4 w-4" />Export employees</Button>} />
+      <PageHeader title="Reports" subtitle="Live company figures" actions={<Button variant="outline" onClick={() => downloadCSV("employees.csv", [["Code", "Name", "Department", "Designation", "Status"], ...data.emps.map((e) => [e.employee_code, e.full_name, e.department, e.designation, e.status])])}><Download className="mr-2 h-4 w-4" />Export employees</Button>} />
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-6">
         <Stat label="Active staff" value={active.length} />
         <Stat label="Inactive" value={data.emps.length - active.length} tone="navy" />
