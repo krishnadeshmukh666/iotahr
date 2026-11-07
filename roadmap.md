@@ -10,4 +10,4 @@
 - [x] Admin modules: dashboard, employees, attendance, leave, payroll, HR services, announcements, settings, audit log
 - [x] Biometric attendance removed at user's request
 - [ ] User action: create first account (More → Users → Add user), sign in at /admin/login, click "Become the first Super Admin"
-- [ ] Admin can change position/manager from the organization tree
+- [x] Admin can change position/manager from the organization tree
