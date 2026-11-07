@@ -70,7 +70,7 @@ function Page() {
     if (!form) return;
     if (!form.designation.trim()) return toast.error("Enter a position");
     if (form.managerId && (form.managerId === form.empId || underOf(form.empId).includes(form.managerId))) return toast.error("Someone can't report to themselves or to their own team member");
-    setEdits((l) => [...l.filter((x) => x.empId !== form.empId), ...(l.filter((x) => x.empId === form.empId).map((x) => ({ ...x, ...form })).slice(0, 1).concat(l.some((x) => x.empId === form.empId) ? [] : [form]))]);
+    setEdits((l) => { const i = l.findIndex((x) => x.empId === form.empId); return i < 0 ? [...l, form] : l.map((x, j) => (j === i ? { ...x, ...form } : x)); });
     toast.success("Organization tree updated"); setForm(null);
   };
   const s = employees.find((e) => e.id === sel)!;
