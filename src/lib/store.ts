@@ -39,7 +39,7 @@ export function useStored<T>(key: string, fallback: T) {
 }
 
 // ---- Database-backed lists (shared with the admin console via the hr_items table) ----
-export type DbKind = "regs" | "tickets" | "reimb" | "assets" | "separations" | "applications" | "jobs" | "holidays";
+export type DbKind = "regs" | "tickets" | "reimb" | "assets" | "separations" | "applications" | "jobs" | "holidays" | "org";
 type Row = { _rid?: string; [k: string]: any };
 const dbCache = new Map<DbKind, Row[]>();
 const dbListeners = new Map<DbKind, Set<() => void>>();
